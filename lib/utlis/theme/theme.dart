@@ -12,7 +12,7 @@ class EAppTheme{
     brightness: Brightness.light,
     primaryColor: Colors.blue,
     scaffoldBackgroundColor: Colors.white,
-    textTheme: ETextTheme.lightTextTheme(),
+    textTheme: ETextTheme.lightTextTheme,
   );
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
@@ -20,6 +20,6 @@ class EAppTheme{
     brightness: Brightness.light,
     primaryColor: Colors.blue,
     scaffoldBackgroundColor: Colors.white,
-    textTheme: ETextTheme.lightTextTheme(),
+    textTheme: ETextTheme.darkTextTheme,
   );
 }
