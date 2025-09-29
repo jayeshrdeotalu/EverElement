@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class ETextTheme{
   ETextTheme._(); // '_' keeps the constructor private
 
-  static TextTheme lightTextTheme = TextTheme(
+  // static TextTheme lightTextTheme = TextTheme(
+  static final lightTextTheme = TextTheme(
     // Instead of bodylarge, mdeium, large, we will be using
     // headline large, medium, small.
     headlineLarge: const TextStyle().copyWith(fontSize: 32.0, fontWeight: FontWeight.bold, color: Colors.black), // Copywith functions copy the default values excepts for thr one we provide.
@@ -24,7 +25,7 @@ class ETextTheme{
 
   );
 
-  static TextTheme darkTextTheme = TextTheme(// Instead of bodylarge, mdeium, large, we will be using
+  static final darkTextTheme = TextTheme(// Instead of bodylarge, mdeium, large, we will be using
     // headline large, medium, small.
     headlineLarge: const TextStyle().copyWith(fontSize: 32.0, fontWeight: FontWeight.bold, color: Colors.white), // Copywith functions copy the default values excepts for thr one we provide.
     headlineMedium: const TextStyle().copyWith(fontSize: 24.0, fontWeight: FontWeight.w600, color: Colors.white),

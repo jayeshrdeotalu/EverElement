@@ -12,7 +12,7 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return  MaterialApp(
       themeMode: ThemeMode.system, // Keeps the theme same as system's theme.
       theme: EAppTheme.lightTheme, // When the theme mode is light, the styles and theme in this theme data will be reflected
       darkTheme: EAppTheme.darkTheme, // Same as above for the dark theme.
