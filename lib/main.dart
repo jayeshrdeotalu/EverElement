@@ -1,23 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/utlis/theme/theme.dart';
 
+import 'app.dart';
+
 // **NOTE:** All custom classes start from 'E'
 
 void main() {
-  runApp(const App());
-}
 
-class App extends StatelessWidget {
-  const App({super.key});
+  // TODO: Add Widgets Bindings
+  // TODO: Init local storage
+  // TODO: Await native splash
+  // TODO: Initialize authentication
 
-  @override
-  Widget build(BuildContext context) {
-    return  MaterialApp(
-      themeMode: ThemeMode.system, // Keeps the theme same as system's theme.
-      theme: EAppTheme.lightTheme, // When the theme mode is light, the styles and theme in this theme data will be reflected
-      darkTheme: EAppTheme.darkTheme, // Same as above for the dark theme.
-
-    );
-  }
+  runApp(const App()); // Moved the app class to app.dart to divide the application in two parts.
 }
 
