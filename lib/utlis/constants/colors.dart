@@ -8,6 +8,17 @@ class EColors{
   static const Color secondary = Color(0xFFFFE24B); // 0xFF i required to add before the color code in dart...which indentifies the hexadecimal color format
   static const Color accent = Color(0xFFB0C7FF); // 0xFF i required to add before the color code in dart...which indentifies the hexadecimal color format
 
+  // Gradient colors: smooth transition of two or more colors
+  static const Gradient linerGradient = LinearGradient(
+    begin: Alignment(0.0, 0.0),
+    end: Alignment(0.707, -0.707),
+    colors: [
+      Color(0xFFFF9A9E),
+      Color(0xFFFAD0C4),
+      Color(0xFFFAD0C4),
+    ]
+  );
+
   // Text colors
   static const Color textPrimary = Color(0xFF333333); // 0xFF i required to add before the color code in dart...which indentifies the hexadecimal color format
   static const Color textSecondary = Color(0xFF6C7570); // 0xFF i required to add before the color code in dart...which indentifies the hexadecimal color format
