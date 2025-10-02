@@ -7,11 +7,11 @@ class EImages{
   // Example logos
 
   // -------- App Logos -----------
-  static const String darkAppLogo = "";
-  static const String lightAppLogo = "";
+  static const String darkAppLogo = "assets/images";
+  static const String lightAppLogo = "assets/images";
 
   // -------- Social Logos --------
-  static const String google = "";
-  static const String facebook = "";
+  static const String google = "assets/logos";
+  static const String facebook = "assets/logos";
 
 }
