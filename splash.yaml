@@ -14,3 +14,6 @@ flutter_native_splash:
 
 # Now need to run the following command to add it to pebspec file
 # flutter pub run flutter_native_splash:create --path=splash.yaml
+
+# To remove the flutter native splash screen :
+# Flutter pub run flutter-native_splash:remove --path=splash.yaml
