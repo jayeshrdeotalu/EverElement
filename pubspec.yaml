@@ -20,6 +20,9 @@ dependencies:
   logger: ^2.0.1
   url_launcher: ^6.1.12
 
+  # Native Splash
+  flutter_native_splash: ^2.4.6
+
 
   # Icons
   iconsax: ^0.0.8
@@ -50,7 +53,7 @@ flutter:
     - assets/logos/
     - assets/images/
     - assets/icons/
-    - assets/icons/brands
+#    - assets/icons/brands
 
 
   #----------------------------------- FONTS -----------------------------------#

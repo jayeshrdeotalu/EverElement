@@ -1,0 +1,16 @@
+flutter_native_splash:
+  color: "#FFFFFF"
+  color_dark: "#272727"
+  image: assets/logos/everElement-splash-logo-light.png
+  image_dark : assets/logos/everElement-splash-logo-dark.png
+
+  android_12:
+    color: "#FFFFFF"
+    color_dark: "#272727"
+    image: assets/logos/everElement-splash-logo-light.png
+    image_dark: assets/logos/everElement-splash-logo-dark.png
+
+  web: false
+
+# Now need to run the following command to add it to pebspec file
+# flutter pub run flutter_native_splash:create --path=splash.yaml
