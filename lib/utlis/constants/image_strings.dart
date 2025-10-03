@@ -14,4 +14,9 @@ class EImages{
   static const String google = "assets/logos";
   static const String facebook = "assets/logos";
 
+  // -------- OnBoarding Images ---
+  static const String onBoardingImage1 = "assets/images/onboarding_animations/Onboarding_choose_product.gif";
+  static const String onBoardingImage2 = "assets/images/onboarding_animations/Onboarding_payment_method.gif";
+  static const String onBoardingImage3 = "assets/images/onboarding_animations/Onboarding_doorstep_dilivery.gif";
+
 }
