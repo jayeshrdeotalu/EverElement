@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
+import 'package:mobile_app/utlis/device/device_utility.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class OnBoardingScreen extends StatelessWidget {
   const OnBoardingScreen({super.key});
@@ -33,12 +36,52 @@ class OnBoardingScreen extends StatelessWidget {
                 title: ETexts.onBoardingTitle3,
                 subtitle: ETexts.onBoardingSubTitle3,
               ),
-
             ],
           ),
-          
+
+          /// Skip button
+          // Using positioned widget to position the widget
+          OnBoardingSkip(),
+
+          /// Smooth Page Indicator
+          OnBoardingDotNavigation(),
         ],
       ),
+    );
+  }
+}
+
+class OnBoardingDotNavigation extends StatelessWidget {
+  const OnBoardingDotNavigation({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned(
+      bottom: EDeviceUtils.getBottomNavigationBarHeight() + 25,
+      left: ESizes.defaultSpace,
+      child: SmoothPageIndicator(
+        effect: ExpandingDotsEffect(
+          activeDotColor: EColors.dark,
+          dotHeight: 6,
+        ),
+        controller: PageController(),
+        count: 3,
+      ),
+    );
+  }
+}
+
+class OnBoardingSkip extends StatelessWidget {
+  const OnBoardingSkip({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned(
+      top: EDeviceUtils.getAppBarHeight(),
+      right: ESizes.defaultSpace,
+      child: TextButton(onPressed: () {}, child: const Text('Skip')),
     );
   }
 }
