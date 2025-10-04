@@ -15,33 +15,67 @@ class OnBoardingScreen extends StatelessWidget {
       // and stack widget to stack all the element.
       body: Stack(
         children: [
-          // Horizontal Scrollable pages
+          /// Horizontal Scrollable pages
           PageView(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(ESizes.defaultSpace),
-                child: Column(
-                  children: [
-                    Image(
-                      width: EHelperFunctions.screenWidth() * 0.8, // 80% of screen width will br used
-                      height: EHelperFunctions.screenHeight() * 0.6, // 60% of screen height
-                      image: const AssetImage(EImages.onBoardingImage1),
-                    ),
-                    Text(
-                      ETexts.onBoardingTitle1,
-                      style: Theme.of(context).textTheme.headlineMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: ESizes.spaceBtwItems),
-                    Text(
-                      ETexts.onBoardingSubTitle1,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
+            children: const [
+              OnBoardingPage(
+                image: EImages.onBoardingImage1,
+                title: ETexts.onBoardingTitle1,
+                subtitle: ETexts.onBoardingSubTitle1,
               ),
+              OnBoardingPage(
+                image: EImages.onBoardingImage2,
+                title: ETexts.onBoardingTitle2,
+                subtitle: ETexts.onBoardingSubTitle2,
+              ),
+              OnBoardingPage(
+                image: EImages.onBoardingImage3,
+                title: ETexts.onBoardingTitle3,
+                subtitle: ETexts.onBoardingSubTitle3,
+              ),
+
             ],
+          ),
+          
+        ],
+      ),
+    );
+  }
+}
+
+class OnBoardingPage extends StatelessWidget {
+  const OnBoardingPage({
+    super.key,
+    required this.image,
+    required this.title,
+    required this.subtitle,
+  });
+
+  final String image, title, subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(ESizes.defaultSpace),
+      child: Column(
+        children: [
+          Image(
+            width: EHelperFunctions.screenWidth() * 0.8,
+            // 80% of screen width will br used
+            height: EHelperFunctions.screenHeight() * 0.6,
+            // 60% of screen height
+            image: AssetImage(image),
+          ),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.headlineMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: ESizes.spaceBtwItems),
+          Text(
+            subtitle,
+            style: Theme.of(context).textTheme.bodyMedium,
+            textAlign: TextAlign.center,
           ),
         ],
       ),
