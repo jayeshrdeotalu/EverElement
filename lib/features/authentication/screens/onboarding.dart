@@ -18,27 +18,28 @@ class OnBoardingScreen extends StatelessWidget {
           // Horizontal Scrollable pages
           PageView(
             children: [
-              Column(
-                children: [
-                  Image(
-                    width: EHelperFunctions.screenWidth() * 0.8,
-                    // 80% of screen width will br used
-                    height: EHelperFunctions.screenHeight() * 0.6,
-                    // 60% of screen height
-                    image: const AssetImage(EImages.onBoardingImage1),
-                  ),
-                  Text(
-                    ETexts.onBoardingTitle1,
-                    style: Theme.of(context).textTheme.headlineMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: ESizes.spaceBtwItems),
-                  Text(
-                    ETexts.onBoardingSubTitle1,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+              Padding(
+                padding: const EdgeInsets.all(ESizes.defaultSpace),
+                child: Column(
+                  children: [
+                    Image(
+                      width: EHelperFunctions.screenWidth() * 0.8, // 80% of screen width will br used
+                      height: EHelperFunctions.screenHeight() * 0.6, // 60% of screen height
+                      image: const AssetImage(EImages.onBoardingImage1),
+                    ),
+                    Text(
+                      ETexts.onBoardingTitle1,
+                      style: Theme.of(context).textTheme.headlineMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: ESizes.spaceBtwItems),
+                    Text(
+                      ETexts.onBoardingSubTitle1,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
