@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
@@ -41,30 +42,56 @@ class OnBoardingScreen extends StatelessWidget {
 
           /// Skip button
           // Using positioned widget to position the widget
-          OnBoardingSkip(),
+          const OnBoardingSkip(),
 
           /// Smooth Page Indicator
-          OnBoardingDotNavigation(),
+          const OnBoardingDotNavigation(),
+
+          const OnBoardingNextButton(),
         ],
       ),
     );
   }
 }
 
-class OnBoardingDotNavigation extends StatelessWidget {
-  const OnBoardingDotNavigation({
+class OnBoardingNextButton extends StatelessWidget {
+  const OnBoardingNextButton({
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
+
+    final dark = EHelperFunctions.isDarkMode(context);
+
+    return Positioned(
+      bottom: EDeviceUtils.getBottomNavigationBarHeight() + 25,
+      right: ESizes.defaultSpace,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(shape: CircleBorder(), backgroundColor: dark? EColors.primary: EColors.black),
+        onPressed: () {},
+        child: const Icon(Iconsax.arrow_right_3),
+      ),
+    );
+  }
+}
+
+class OnBoardingDotNavigation extends StatelessWidget {
+  const OnBoardingDotNavigation({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+
+    // IT is a runtime variable which returns true if current theme is dark.
+    final dark = EHelperFunctions.isDarkMode(context);
+
     return Positioned(
       bottom: EDeviceUtils.getBottomNavigationBarHeight() + 25,
       left: ESizes.defaultSpace,
       child: SmoothPageIndicator(
         effect: ExpandingDotsEffect(
-          activeDotColor: EColors.dark,
-          dotHeight: 6,
+          activeDotColor: dark ? EColors.primary : EColors.dark,
+          dotHeight: 8,
         ),
         controller: PageController(),
         count: 3,
