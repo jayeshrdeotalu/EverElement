@@ -8,6 +8,11 @@ import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
+import 'onboarding_screen/widgets/onboarding_navigation_dots.dart';
+import 'onboarding_screen/widgets/onboarding_next_button.dart';
+import 'onboarding_screen/widgets/onboarding_page.dart';
+import 'onboarding_screen/widgets/onboarding_skip.dart';
+
 class OnBoardingScreen extends StatelessWidget {
   const OnBoardingScreen({super.key});
 
@@ -47,6 +52,7 @@ class OnBoardingScreen extends StatelessWidget {
           /// Smooth Page Indicator
           const OnBoardingDotNavigation(),
 
+          /// Next Button
           const OnBoardingNextButton(),
         ],
       ),
@@ -54,101 +60,7 @@ class OnBoardingScreen extends StatelessWidget {
   }
 }
 
-class OnBoardingNextButton extends StatelessWidget {
-  const OnBoardingNextButton({
-    super.key,
-  });
 
-  @override
-  Widget build(BuildContext context) {
 
-    final dark = EHelperFunctions.isDarkMode(context);
 
-    return Positioned(
-      bottom: EDeviceUtils.getBottomNavigationBarHeight() + 25,
-      right: ESizes.defaultSpace,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(shape: CircleBorder(), backgroundColor: dark? EColors.primary: EColors.black),
-        onPressed: () {},
-        child: const Icon(Iconsax.arrow_right_3),
-      ),
-    );
-  }
-}
 
-class OnBoardingDotNavigation extends StatelessWidget {
-  const OnBoardingDotNavigation({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-
-    // IT is a runtime variable which returns true if current theme is dark.
-    final dark = EHelperFunctions.isDarkMode(context);
-
-    return Positioned(
-      bottom: EDeviceUtils.getBottomNavigationBarHeight() + 25,
-      left: ESizes.defaultSpace,
-      child: SmoothPageIndicator(
-        effect: ExpandingDotsEffect(
-          activeDotColor: dark ? EColors.primary : EColors.dark,
-          dotHeight: 8,
-        ),
-        controller: PageController(),
-        count: 3,
-      ),
-    );
-  }
-}
-
-class OnBoardingSkip extends StatelessWidget {
-  const OnBoardingSkip({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned(
-      top: EDeviceUtils.getAppBarHeight(),
-      right: ESizes.defaultSpace,
-      child: TextButton(onPressed: () {}, child: const Text('Skip')),
-    );
-  }
-}
-
-class OnBoardingPage extends StatelessWidget {
-  const OnBoardingPage({
-    super.key,
-    required this.image,
-    required this.title,
-    required this.subtitle,
-  });
-
-  final String image, title, subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(ESizes.defaultSpace),
-      child: Column(
-        children: [
-          Image(
-            width: EHelperFunctions.screenWidth() * 0.8,
-            // 80% of screen width will br used
-            height: EHelperFunctions.screenHeight() * 0.6,
-            // 60% of screen height
-            image: AssetImage(image),
-          ),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.headlineMedium,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: ESizes.spaceBtwItems),
-          Text(
-            subtitle,
-            style: Theme.of(context).textTheme.bodyMedium,
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-}
