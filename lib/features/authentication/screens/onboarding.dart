@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:mobile_app/features/authentication/controllers/onboarding/onboarding_controller.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
@@ -8,7 +10,7 @@ import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
-import 'onboarding_screen/widgets/onboarding_navigation_dots.dart';
+import 'onboarding_screen/widgets/onboarding_dot_navigation.dart';
 import 'onboarding_screen/widgets/onboarding_next_button.dart';
 import 'onboarding_screen/widgets/onboarding_page.dart';
 import 'onboarding_screen/widgets/onboarding_skip.dart';
@@ -18,6 +20,11 @@ class OnBoardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    // Creating a instance of onboarding_controller class
+    // It creates singleton instance of the class which can be used anywhere in the code.
+    final controller = Get.put(OnBoardingController());
+
     return Scaffold(
       // Here pages are not static...but the navigation button, skip and circular button is static.
       // So we will be using pageviews for the pages to swipe
@@ -26,6 +33,8 @@ class OnBoardingScreen extends StatelessWidget {
         children: [
           /// Horizontal Scrollable pages
           PageView(
+            controller: controller.pageController,
+            onPageChanged: controller.updatePageIndicator,
             children: const [
               OnBoardingPage(
                 image: EImages.onBoardingImage1,

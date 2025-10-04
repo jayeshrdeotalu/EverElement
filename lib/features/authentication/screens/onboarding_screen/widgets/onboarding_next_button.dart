@@ -4,6 +4,7 @@ import '../../../../../utlis/constants/sizes.dart';
 import '../../../../../utlis/device/device_utility.dart';
 import '../../../../../utlis/helpers/helper_functions.dart';
 import 'package:iconsax/iconsax.dart';
+import '../../../controllers/onboarding/onboarding_controller.dart';
 
 class OnBoardingNextButton extends StatelessWidget {
   const OnBoardingNextButton({
@@ -13,6 +14,7 @@ class OnBoardingNextButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+    final controller = OnBoardingController.instance;
     final dark = EHelperFunctions.isDarkMode(context);
 
     return Positioned(
@@ -20,7 +22,7 @@ class OnBoardingNextButton extends StatelessWidget {
       right: ESizes.defaultSpace,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(shape: CircleBorder(), backgroundColor: dark? EColors.primary: EColors.black),
-        onPressed: () {},
+        onPressed: () => controller.nextPage(),
         child: const Icon(Iconsax.arrow_right_3),
       ),
     );
