@@ -31,7 +31,7 @@ class OnBoardingController extends GetxController{
 /// update current index & jump to the last page
   void skipPage() {
     currentPageIndex.value = 2;
-    pageController.jumpToPage(2);
+    pageController.jumpToPage(2); // Or the login screen...if we want
   }
 
 }

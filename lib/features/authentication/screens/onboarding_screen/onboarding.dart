@@ -10,10 +10,10 @@ import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
-import 'onboarding_screen/widgets/onboarding_dot_navigation.dart';
-import 'onboarding_screen/widgets/onboarding_next_button.dart';
-import 'onboarding_screen/widgets/onboarding_page.dart';
-import 'onboarding_screen/widgets/onboarding_skip.dart';
+import 'widgets/onboarding_dot_navigation.dart';
+import 'widgets/onboarding_next_button.dart';
+import 'widgets/onboarding_page.dart';
+import 'widgets/onboarding_skip.dart';
 
 class OnBoardingScreen extends StatelessWidget {
   const OnBoardingScreen({super.key});

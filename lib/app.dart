@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/utlis/theme/theme.dart';
-import 'package:mobile_app/features/authentication/screens/onboarding.dart';
+import 'package:mobile_app/features/authentication/screens/onboarding_screen/onboarding.dart';
 import 'package:get/get.dart';
 
 class App extends StatelessWidget {
