@@ -16,6 +16,11 @@ class ETexts{
   static const String onBoardingSubTitle2 = "For Seamless Transactions, Choose Your Payment Path - Your Convenience, Out Priority!";
   static const String onBoardingSubTitle3 = "From Out Doorstep to Yours - Shift and Contactless Delivery";
 
+  // Login Texts
+  static const String loginTitle = "Choose your product";
+  static const String loginSubTitle = "Choose your product";
+
+
   // -- Home
   static const String homeAppbarTitle = "Good day for shopping";
   static const String homeAppbarSubTitle = "test String";
