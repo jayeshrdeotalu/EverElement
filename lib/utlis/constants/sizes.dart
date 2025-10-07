@@ -47,8 +47,8 @@ class ESizes {
   // Divider Height
   static const double dividerHeight = 1.0;
   static const double dividerThickness = 0.5;
-  static const double dividerIndentStart = 60;
-  static const double dividerIndentEnd = 5;
+  // static const double dividerIndentStart = 60;
+  // static const double dividerIndentEnd = 5;
 
   // Product item dimension
   static const double productImageSize = 120.0;

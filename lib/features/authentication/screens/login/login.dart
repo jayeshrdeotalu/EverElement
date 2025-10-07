@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/styles/spacing_styles.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
@@ -33,23 +34,51 @@ class LoginScreen extends StatelessWidget {
               LoginForm(),
 
               /// Adding Divider
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: Divider(
-                      color: dark? EColors.lightGrey: EColors.darkGrey,
-                      thickness: ESizes.dividerThickness,
-                      indent: ESizes.dividerIndentStart,
-                      endIndent: ESizes.dividerIndentEnd,
-                    ),
-                  )
-                ],
-              )
+              // Space was already added , as form was padded
+              LoginDivider(dark: dark),
+
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class LoginDivider extends StatelessWidget {
+  const LoginDivider({
+    super.key,
+    required this.dark,
+  });
+
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Flexible(
+          child: Divider(
+            color: dark? EColors.lightGrey: EColors.darkGrey,
+            thickness: ESizes.dividerThickness,
+            indent: 60,
+            endIndent: 5,
+          ),
+        ),
+
+        /// Adding Text
+        Text(ETexts.orSignInWith.capitalize!, style: Theme.of(context).textTheme.bodyMedium,),
+
+        Flexible(
+          child: Divider(
+            color: dark? EColors.lightGrey: EColors.darkGrey,
+            thickness: ESizes.dividerThickness,
+            indent: 5,
+            endIndent: 60,
+          ),
+        )
+      ],
     );
   }
 }
@@ -140,9 +169,6 @@ class LoginForm extends StatelessWidget {
                 child: Text(ETexts.createAccount),
               ),
             ),
-    
-            // Space btw inputs 
-            const SizedBox(height: ESizes.spaceBtwInputFields), // space between items
           ],
         ),
       ),
