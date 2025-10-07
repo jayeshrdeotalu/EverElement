@@ -7,8 +7,8 @@ class EImages{
   // Example logos
 
   // -------- App Logos -----------
-  static const String darkAppLogo = "assets/images";
-  static const String lightAppLogo = "assets/images";
+  static const String darkAppLogo = "assets/logos/everElement-splash-logo-dark.png";
+  static const String lightAppLogo = "assets/logos/everElement-splash-logo-light.png";
 
   // -------- Social Logos --------
   static const String google = "assets/logos";
