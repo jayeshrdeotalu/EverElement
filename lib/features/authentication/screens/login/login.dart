@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/styles/spacing_styles.dart';
+import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
@@ -25,11 +26,26 @@ class LoginScreen extends StatelessWidget {
             /// 3. Divider: line dividing the space
             /// 4. Footer: login from google/auto-logger
             children: [
-              // The logo and the header message will be in one column
+              /// The logo and the header message will be in one column
               LoginHeader(dark: dark),
 
-              // The main body will cover the form.
+              /// The main body will cover the form.
               LoginForm(),
+
+              /// Adding Divider
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Flexible(
+                    child: Divider(
+                      color: dark? EColors.lightGrey: EColors.darkGrey,
+                      thickness: ESizes.dividerThickness,
+                      indent: ESizes.dividerIndentStart,
+                      endIndent: ESizes.dividerIndentEnd,
+                    ),
+                  )
+                ],
+              )
             ],
           ),
         ),
@@ -146,7 +162,7 @@ class LoginHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Image(
-          image: AssetImage(dark ? EImages.lightAppLogo : EImages.lightAppLogo),
+          image: AssetImage(dark ? EImages.darkAppLogo : EImages.lightAppLogo),
           height: 150,
         ),
         Text(
