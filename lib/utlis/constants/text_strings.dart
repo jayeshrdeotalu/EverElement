@@ -20,6 +20,28 @@ class ETexts{
   static const String loginTitle = "Choose your product";
   static const String loginSubTitle = "Choose your product";
 
+  // Authentication Form Texts
+  static const String firstName = "First Name";
+  static const String lastName = "Last Name";
+  static const String email = "E-mail";
+  static const String password = "Password";
+  static const String username = "Username";
+  static const String phone = "Phone Number";
+  static const String rememberMe = "Remember Me";
+  static const String forgetPassword = "Forget Password";
+  static const String signIn = "Sign in";
+  static const String createAccount = "Create Account";
+  static const String orSignInWith = "or sign up with";
+  static const String orSignupWith = "or sign in with";
+  static const String iAgreeTo = "I agree to";
+  static const String privacyPolicy = "Privacy Policy";
+  static const String termsAndConditions = "Terms and Conditions";
+  static const String verificationCode = "Verification Code";
+  static const String resendEmail = "Resend E-mail";
+  static const String resendEmailIn = "Resend email in";
+
+  // Authentication
+
 
   // -- Home
   static const String homeAppbarTitle = "Good day for shopping";
