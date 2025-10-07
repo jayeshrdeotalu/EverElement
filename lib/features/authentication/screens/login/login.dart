@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/styles/spacing_styles.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 
-
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-
     final dark = EHelperFunctions.isDarkMode(context);
 
     return Scaffold(
-      body: SingleChildScrollView( // We need scrolling for small screen
+      body: SingleChildScrollView(
+        // We need scrolling for small screen
         child: Padding(
           padding: ESpacingStyle.paddingWithAppBarHeight,
           child: Column(
@@ -27,6 +27,58 @@ class LoginScreen extends StatelessWidget {
             children: [
               // The logo and the header message will be in one column
               LoginHeader(dark: dark),
+
+              // The main body will cover the form.
+              Form(
+                child: Column(
+                  // Form only provides single child.
+                  children: [
+                    /// Email field
+                    TextFormField(
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Iconsax.direct_right),
+                        labelText: ETexts.email,
+                      ),
+                    ),
+
+                    // Adding space btw
+                    const SizedBox(height: ESizes.spaceBtwInputFields),
+
+                    /// Password field
+                    TextFormField(
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Iconsax.password_check),
+                         labelText: ETexts.password,
+                        suffixIcon: Icon(
+                          Iconsax.eye_slash,
+                        ), // because it is a toggle input box
+                      ),
+                    ),
+
+                    // Adding space but small space
+                    const SizedBox(height: ESizes.spaceBtwInputFields / 2),
+
+                    /// Remember Me and Forget Password
+                    // As they are in same line
+                    Row(
+                      children: [
+                        /// Remember Me: Text box and check box
+                        Row(
+                          children: [
+                            Checkbox(value: true, onChanged: (value){}), // Will write function later
+                            const Text(ETexts.rememberMe),
+                          ],
+                        ),
+
+                        /// Forget Password
+                        TextButton(onPressed: (){}, child: Text(ETexts.forgetPassword)), // Will create a forget password screen later
+                      ],
+                    ),
+
+                    
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -36,10 +88,7 @@ class LoginScreen extends StatelessWidget {
 }
 
 class LoginHeader extends StatelessWidget {
-  const LoginHeader({
-    super.key,
-    required this.dark,
-  });
+  const LoginHeader({super.key, required this.dark});
 
   final bool dark;
 
@@ -49,12 +98,20 @@ class LoginHeader extends StatelessWidget {
       // set alignment either to left or center
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Image(image: AssetImage(dark? EImages.lightAppLogo: EImages.lightAppLogo),
-        height: 150,),
-        Text(ETexts.loginTitle, style: Theme.of(context).textTheme.headlineMedium,),
+        Image(
+          image: AssetImage(dark ? EImages.lightAppLogo : EImages.lightAppLogo),
+          height: 150,
+        ),
+        Text(
+          ETexts.loginTitle,
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
         // Space between titles
-        const SizedBox(height: ESizes.sm,),
-        Text(ETexts.loginSubTitle, style: Theme.of(context).textTheme.bodyMedium,),
+        const SizedBox(height: ESizes.sm),
+        Text(
+          ETexts.loginSubTitle,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
       ],
     );
   }
