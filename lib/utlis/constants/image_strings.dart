@@ -11,8 +11,8 @@ class EImages{
   static const String lightAppLogo = "assets/logos/everElement-splash-logo-light.png";
 
   // -------- Social Logos --------
-  static const String google = "assets/logos";
-  static const String facebook = "assets/logos";
+  static const String google = "assets/icons/google_icon.png";
+  static const String facebook = "assets/icons/facebook_icon.png";
 
   // -------- OnBoarding Images ---
   static const String onBoardingImage1 = "assets/images/onboarding_animations/Onboarding_choose_product.gif";

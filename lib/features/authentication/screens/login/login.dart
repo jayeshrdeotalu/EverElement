@@ -37,6 +37,11 @@ class LoginScreen extends StatelessWidget {
               // Space was already added , as form was padded
               LoginDivider(dark: dark),
 
+              // Space btw sections
+              SizedBox(height: ESizes.spaceBtwSections,),
+
+              /// Footer
+              LoginFooter(),
             ],
           ),
         ),
@@ -45,11 +50,56 @@ class LoginScreen extends StatelessWidget {
   }
 }
 
-class LoginDivider extends StatelessWidget {
-  const LoginDivider({
+class LoginFooter extends StatelessWidget {
+  const LoginFooter({
     super.key,
-    required this.dark,
   });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: EColors.grey),
+            borderRadius: BorderRadius.circular(100),
+          ),
+          child: IconButton(
+            onPressed: () {},
+            icon: const Image(
+              width: ESizes.iconMd,
+              height: ESizes.iconMd,
+              image: AssetImage(EImages.google),
+            ),
+          ),
+        ),
+    
+        // Adding some space
+        SizedBox(width: ESizes.spaceBtwItems,),
+    
+        // Second Logo
+        Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: EColors.grey),
+            borderRadius: BorderRadius.circular(100),
+          ),
+          child: IconButton(
+            onPressed: () {},
+            icon: const Image(
+              width: ESizes.iconMd,
+              height: ESizes.iconMd,
+              image: AssetImage(EImages.facebook),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class LoginDivider extends StatelessWidget {
+  const LoginDivider({super.key, required this.dark});
 
   final bool dark;
 
@@ -60,7 +110,7 @@ class LoginDivider extends StatelessWidget {
       children: [
         Flexible(
           child: Divider(
-            color: dark? EColors.lightGrey: EColors.darkGrey,
+            color: dark ? EColors.lightGrey : EColors.darkGrey,
             thickness: ESizes.dividerThickness,
             indent: 60,
             endIndent: 5,
@@ -68,30 +118,32 @@ class LoginDivider extends StatelessWidget {
         ),
 
         /// Adding Text
-        Text(ETexts.orSignInWith.capitalize!, style: Theme.of(context).textTheme.bodyMedium,),
+        Text(
+          ETexts.orSignInWith.capitalize!,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
 
         Flexible(
           child: Divider(
-            color: dark? EColors.lightGrey: EColors.darkGrey,
+            color: dark ? EColors.lightGrey : EColors.darkGrey,
             thickness: ESizes.dividerThickness,
             indent: 5,
             endIndent: 60,
           ),
-        )
+        ),
       ],
     );
   }
 }
 
 class LoginForm extends StatelessWidget {
-  const LoginForm({
-    super.key,
-  });
+  const LoginForm({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: ESizes.spaceBtwSections), // As the form and the header are different section
+      padding: const EdgeInsets.symmetric(vertical: ESizes.spaceBtwSections),
+      // As the form and the header are different section
       child: Form(
         child: Column(
           // Form only provides single child.
@@ -103,10 +155,10 @@ class LoginForm extends StatelessWidget {
                 labelText: ETexts.email,
               ),
             ),
-    
+
             // Adding space btw
             const SizedBox(height: ESizes.spaceBtwInputFields),
-    
+
             /// Password field
             TextFormField(
               decoration: const InputDecoration(
@@ -117,10 +169,10 @@ class LoginForm extends StatelessWidget {
                 ), // because it is a toggle input box
               ),
             ),
-    
+
             // Adding space but small space
             const SizedBox(height: ESizes.spaceBtwInputFields / 2),
-    
+
             /// Remember Me and Forget Password
             // As they are in same line
             Row(
@@ -135,7 +187,7 @@ class LoginForm extends StatelessWidget {
                     const Text(ETexts.rememberMe),
                   ],
                 ),
-    
+
                 /// Forget Password
                 TextButton(
                   onPressed: () {},
@@ -144,10 +196,10 @@ class LoginForm extends StatelessWidget {
                 // Will create a forget password screen later
               ],
             ),
-    
+
             // Space btw fields
             const SizedBox(height: ESizes.spaceBtwInputFields),
-    
+
             /// Sign in Button
             // The sizes of the button depends upon the app design, here i am making it as full width button.
             SizedBox(
@@ -157,10 +209,11 @@ class LoginForm extends StatelessWidget {
                 child: Text(ETexts.signIn),
               ),
             ),
-    
+
             // Space btw inputs
-            const SizedBox(height: ESizes.spaceBtwInputFields), // or try adding space between items
-    
+            const SizedBox(height: ESizes.spaceBtwInputFields),
+            // or try adding space between items
+
             /// Signup / Create Account button
             SizedBox(
               width: double.infinity,
