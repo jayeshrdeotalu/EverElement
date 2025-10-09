@@ -8,10 +8,9 @@ import '../../../../../utlis/constants/text_strings.dart';
 
 
 class LoginDivider extends StatelessWidget {
-  const LoginDivider({super.key, required this.dark, required this.dividerText});
+  const LoginDivider({super.key, required this.dark});
 
   final bool dark;
-  final String dividerText;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +28,7 @@ class LoginDivider extends StatelessWidget {
 
         /// Adding Text
         Text(
-          dividerText,
+          ETexts.orSignInWith.capitalize!,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
 
