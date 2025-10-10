@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
+import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
 
 
-class Signup extends StatelessWidget {
-  const Signup({super.key});
+class SignupScreen extends StatelessWidget {
+  const SignupScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,28 @@ class Signup extends StatelessWidget {
           
           /// Title
           children: [
-            Text(ETexts.signupTitle)
+            Text(ETexts.signupTitle, style: Theme.of(context).textTheme.headlineMedium,),
+
+            // Space btw
+            const SizedBox(height: ESizes.spaceBtwSections,),
+
+            /// Signup Form
+            Form(child:
+             Column(
+               children: [
+                 Row(
+                   children: [
+                     TextFormField(
+                       expands: false,
+                       decoration: const InputDecoration(
+                         labelText: ETexts.firstName,
+                         prefixIcon: Icon(Iconsax.user),
+                       ),
+                     )
+                   ],
+                 )
+               ],
+             ))
           ],
         ),
       ),

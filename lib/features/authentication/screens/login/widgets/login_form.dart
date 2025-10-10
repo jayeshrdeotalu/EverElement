@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:mobile_app/features/authentication/screens/signup/signup.dart';
 
 import '../../../../../utlis/constants/image_strings.dart';
 import '../../../../../utlis/constants/sizes.dart';
 import '../../../../../utlis/constants/text_strings.dart';
+import 'package:get/get.dart';
+
 
 class LoginForm extends StatelessWidget {
   const LoginForm({super.key});
@@ -87,7 +90,7 @@ class LoginForm extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () =>  Get.to(() => const SignupScreen()),
                 child: Text(ETexts.createAccount),
               ),
             ),
