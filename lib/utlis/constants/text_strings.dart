@@ -16,9 +16,22 @@ class ETexts{
   static const String onBoardingSubTitle2 = "For Seamless Transactions, Choose Your Payment Path - Your Convenience, Out Priority!";
   static const String onBoardingSubTitle3 = "From Out Doorstep to Yours - Shift and Contactless Delivery";
 
-  // Login Texts
-  static const String loginTitle = "Choose your product";
-  static const String loginSubTitle = "Choose your product";
+  // Authentication Form Titles
+  static const String loginTitle = "Welcome back";
+  static const String loginSubTitle = "Discover Limitless Choices and Unmatched Convenience";
+  static const String signupTitle  = "Let's create your account";
+  static const String forgetPasswordTitle  = "Forget Password";
+  static const String forgetPasswordSubTitle  = "Don't worry sometimes people forget too, enter your mail and we will send you password reset link.";
+  static const String changeYourPasswordTitle = "Password Reset Email sent";
+  // static const String changeYourPasswordSubTitle = "";
+  // static const String confirmEmailTitle = "";
+  // static const String confirmEmailSubTitle = "";
+  // static const String emailNotReceivedMessage = "";
+  // static const String YourAccountCreatedTitle = "";
+  // static const String YourAccountCreatedSubTitle = "";
+  // static const String = "";
+  // static const String = "";
+  // static const String = "";
 
   // Authentication Form Texts
   static const String firstName = "First Name";
@@ -40,7 +53,7 @@ class ETexts{
   static const String resendEmail = "Resend E-mail";
   static const String resendEmailIn = "Resend email in";
 
-  // Authentication
+
 
 
   // -- Home
