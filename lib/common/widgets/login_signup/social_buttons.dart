@@ -5,8 +5,8 @@ import '../../../../../utlis/constants/image_strings.dart';
 import '../../../../../utlis/constants/sizes.dart';
 import '../../../../../utlis/constants/text_strings.dart';
 
-class LoginFooter extends StatelessWidget {
-  const LoginFooter({
+class ESocialButtons extends StatelessWidget {
+  const ESocialButtons({
     super.key,
   });
 
