@@ -39,7 +39,7 @@ class ETexts{
   static const String email = "E-mail";
   static const String password = "Password";
   static const String username = "Username";
-  static const String phone = "Phone Number";
+  static const String phoneNumber = "Phone Number";
   static const String rememberMe = "Remember Me";
   static const String forgetPassword = "Forget Password";
   static const String signIn = "Sign in";
@@ -52,6 +52,7 @@ class ETexts{
   static const String verificationCode = "Verification Code";
   static const String resendEmail = "Resend E-mail";
   static const String resendEmailIn = "Resend email in";
+  static const String and = "and";
 
 
 
