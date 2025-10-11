@@ -49,6 +49,8 @@ class ETexts{
   static const String resendEmail = "Resend E-mail";
   static const String resendEmailIn = "Resend email in";
   static const String and = "and";
+  static const String continue_ = "Continue";
+
 
 
   // -- Home
