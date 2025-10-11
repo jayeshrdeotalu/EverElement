@@ -1,7 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:get/get.dart';
+import 'package:mobile_app/utlis/constants/text_strings.dart';
+import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 
 import '../../login/login.dart';
 
@@ -12,6 +15,7 @@ class EVerifyEmailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false, // To remove the default back arrow.
         actions: [
           // Adding back button and cross button
           // IconButton(onPressed: () => Get.back(), icon: const Icon(CupertinoIcons.clear)), // => This will make it go to the back screen 
@@ -23,13 +27,35 @@ class EVerifyEmailScreen extends StatelessWidget {
 
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(ESizes.defaultSpace),
+          padding: const EdgeInsets.all(ESizes.defaultSpace),
 
           child: Column(
             children: [
               /// Image Animation
-              /// Title & Subtitle
+              Image(image: const AssetImage(EImages.emailVerificationImage1), width: EHelperFunctions.screenWidth() * 0.8,
+              ),
+
+              // Space
+              SizedBox(height: ESizes.spaceBtwSections,),
+
+              /// Title, User Email & Subtitle
+              Text(ETexts.confirmEmailTitle, style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center,),
+              SizedBox(height: ESizes.spaceBtwItems,),
+              Text('example_email@gmail.com', style: Theme.of(context).textTheme.labelLarge, textAlign: TextAlign.center,),
+              SizedBox(height: ESizes.spaceBtwItems,),
+              Text(ETexts.confirmEmailSubTitle, style: Theme.of(context).textTheme.labelMedium, textAlign: TextAlign.center,),
+              SizedBox(height: ESizes.spaceBtwItems,),
+
               /// Create Button
+              // Full width button
+              SizedBox(width: double.infinity,
+              child: ElevatedButton(onPressed: () {}, child: Text(ETexts.continue_)),),
+              SizedBox(height: ESizes.spaceBtwItems,),
+              SizedBox(width: double.infinity,
+                child: TextButton(onPressed: () {}, child: Text(ETexts.resendEmail)),),
+
+
+
               /// Resend Button
             ],
           ),
