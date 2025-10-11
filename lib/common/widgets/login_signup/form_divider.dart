@@ -7,8 +7,8 @@ import '../../../../../utlis/constants/sizes.dart';
 import '../../../../../utlis/constants/text_strings.dart';
 
 
-class ELoginDivider extends StatelessWidget {
-  const ELoginDivider({super.key, required this.dark, required this.dividerText});
+class EFormDivider extends StatelessWidget {
+  const EFormDivider({super.key, required this.dark, required this.dividerText});
 
   final bool dark;
   final String dividerText;

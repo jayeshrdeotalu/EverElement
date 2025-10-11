@@ -45,7 +45,7 @@ class ETexts{
   static const String signIn = "Sign in";
   static const String createAccount = "Create Account";
   static const String orSignInWith = "or sign up with";
-  static const String orSignupWith = "or sign in with";
+  static const String orSignUpWith = "or sign in with";
   static const String iAgreeTo = "I agree to";
   static const String privacyPolicy = "Privacy Policy";
   static const String termsAndConditions = "Terms and Conditions";
