@@ -40,7 +40,7 @@ class LoginScreen extends StatelessWidget {
 
               /// Adding Divider
               // Space was already added , as form was padded
-              ELoginDivider(dark: dark, dividerText: ETexts.orSignInWith,),
+              EFormDivider(dark: dark, dividerText: ETexts.orSignInWith,),
 
               // Space btw sections
               SizedBox(height: ESizes.spaceBtwSections,),
