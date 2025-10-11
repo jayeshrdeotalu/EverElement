@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:mobile_app/utlis/constants/colors.dart';
+import 'package:mobile_app/features/authentication/screens/signup/widgets/terms_and_conditions.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
 
@@ -109,51 +109,7 @@ class ESignUpForm extends StatelessWidget {
               const SizedBox(width: ESizes.spaceBtwItems),
 
               // Text
-              Expanded( // Wrapped it inside a expanded/flexiable widget due to overflowing text.
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: '${ETexts.iAgreeTo} ',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-
-                      TextSpan(
-                        text: '${ETexts.privacyPolicy} ',
-                        style: Theme.of(context).textTheme.bodyMedium!
-                            .apply(
-                          color: dark
-                              ? EColors.white
-                              : EColors.primary,
-                          decoration: TextDecoration.underline,
-                          decorationColor: dark
-                              ? EColors.white
-                              : EColors.primary,
-                        ),
-                      ),
-
-                      TextSpan(
-                        text: '${ETexts.and} ',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-
-                      TextSpan(
-                        text: '${ETexts.termsAndConditions} ',
-                        style: Theme.of(context).textTheme.bodyMedium!
-                            .apply(
-                          color: dark
-                              ? EColors.white
-                              : EColors.primary,
-                          decoration: TextDecoration.underline,
-                          decorationColor: dark
-                              ? EColors.white
-                              : EColors.primary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              ETermsAndCondition(dark: dark),
             ],
           ),
           SizedBox(height: ESizes.spaceBtwSections,),
