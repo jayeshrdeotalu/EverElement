@@ -23,7 +23,7 @@ class OnBoardingController extends GetxController{
     if(currentPageIndex.value == 2) {
       // The onboarding is complete and jump to login
       // Get.to(LoginScreen());
-      Get.offAll(const LoginScreen());
+      Get.offAll(const ELoginScreen());
     } else{
       int page = currentPageIndex.value + 1;
       pageController.jumpToPage(page);

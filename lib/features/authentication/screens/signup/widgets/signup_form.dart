@@ -5,6 +5,8 @@ import 'package:mobile_app/features/authentication/screens/signup/widgets/terms_
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
 
+import '../verify_email/verify_email.dart';
+
 class ESignUpForm extends StatelessWidget {
   const ESignUpForm({
     super.key,
@@ -118,7 +120,7 @@ class ESignUpForm extends StatelessWidget {
           // Sized box to make full width
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton(onPressed: (){},
+            child: ElevatedButton(onPressed: () => Get.to(() => const EVerifyEmailScreen()),
                 child: const Text(ETexts.createAccount)),
           ),
         ],
