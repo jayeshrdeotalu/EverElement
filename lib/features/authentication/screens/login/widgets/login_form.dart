@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:mobile_app/features/authentication/screens/password_configuration/forget_password.dart';
 import 'package:mobile_app/features/authentication/screens/signup/signup.dart';
 
 import '../../../../../utlis/constants/image_strings.dart';
@@ -62,7 +63,7 @@ class LoginForm extends StatelessWidget {
 
                 /// Forget Password
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () => Get.to(() => const EForgetPasswordScreen()),
                   child: Text(ETexts.forgetPassword),
                 ),
                 // Will create a forget password screen later

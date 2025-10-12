@@ -50,6 +50,10 @@ class ETexts{
   static const String resendEmailIn = "Resend email in";
   static const String and = "and";
   static const String continue_ = "Continue";
+  static const String submit = "Submit";
+  static const String resetPassword = "Reset Password";
+  static const String done = "Done";
+
 
 
 

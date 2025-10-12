@@ -73,8 +73,9 @@ class EVerifyEmailScreen extends StatelessWidget {
                     () => ESuccessScreen(
                       image: EImages.emailVerificationImage1,
                       title: ETexts.yourAccountCreatedTitle,
-                      subtitle: ETexts.yourAccountCreatedSubTitle,
+                      subTitle: ETexts.yourAccountCreatedSubTitle,
                       onPressed: () => Get.offAll(() => const ELoginScreen()),
+                      buttonText: ETexts.continue_,
                     ),
                   ),
                   child: Text(ETexts.continue_),

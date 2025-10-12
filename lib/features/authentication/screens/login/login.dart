@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/styles/spacing_styles.dart';
 import 'package:mobile_app/features/authentication/screens/login/widgets/login_form.dart';
 import 'package:mobile_app/features/authentication/screens/login/widgets/login_header.dart';
-import 'package:mobile_app/utlis/constants/colors.dart';
-import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';

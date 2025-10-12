@@ -10,10 +10,10 @@ import '../../../utlis/helpers/helper_functions.dart';
 /// It is better to create a common success screen.
 
 class ESuccessScreen extends StatelessWidget {
-  const ESuccessScreen({super.key, required this.image, required this.title, required this.subtitle, this.onPressed});
+  const ESuccessScreen({super.key, required this.image, required this.title, required this.subTitle, this.onPressed, required this.buttonText});
 
   // Strings variable
-  final String image, title, subtitle;
+  final String image, title, subTitle, buttonText;
 
   // action function variable
   final VoidCallback? onPressed; // ? => making it optional
@@ -44,7 +44,7 @@ class ESuccessScreen extends StatelessWidget {
               const SizedBox(height: ESizes.spaceBtwItems),
 
               Text(
-                subtitle,
+                subTitle,
                 style: Theme.of(context).textTheme.labelMedium,
                 textAlign: TextAlign.center,
               ),
@@ -55,7 +55,7 @@ class ESuccessScreen extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: onPressed,
-                  child: Text(ETexts.continue_),
+                  child: Text(buttonText),
                 ),
               ),
             ],
