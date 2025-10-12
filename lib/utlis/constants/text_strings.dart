@@ -54,12 +54,12 @@ class ETexts{
   static const String resetPassword = "Reset Password";
   static const String done = "Done";
 
+  // -- Home Screen Texts
+  static const String home = "Home";
+  static const String store = "Store";
+  static const String wishlist = "Wishlist";
+  static const String profile = "Profile";
 
-
-
-  // -- Home
-  static const String homeAppbarTitle = "Good day for shopping";
-  static const String homeAppbarSubTitle = "test String";
   // static const String onBoardingSubTitle2 = "";
   // static const String onBoardingSubTitle2 = "";
   // static const String onBoardingSubTitle2 = "";

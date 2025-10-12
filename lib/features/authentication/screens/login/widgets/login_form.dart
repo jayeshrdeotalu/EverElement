@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:mobile_app/features/Navigation/bottom_navigation_menu.dart';
 import 'package:mobile_app/features/authentication/screens/password_configuration/forget_password.dart';
 import 'package:mobile_app/features/authentication/screens/signup/signup.dart';
 
@@ -78,7 +79,7 @@ class LoginForm extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () => Get.offAll(() => const ENavigationMenu()),
                 child: Text(ETexts.signIn),
               ),
             ),

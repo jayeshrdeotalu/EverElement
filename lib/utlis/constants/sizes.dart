@@ -31,6 +31,9 @@ class ESizes {
   // AppBar Height
   static const double appBarHeight = 56.0;
 
+  // Navigation Bar Height
+  static const double navigationBarHeight = 80.0;
+
   // Image sizes
   static const double imageThumbSize = 80.0;
 
