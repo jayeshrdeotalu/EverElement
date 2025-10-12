@@ -23,7 +23,7 @@ class EVerifyEmailScreen extends StatelessWidget {
           // which might be other email screen or signup screen. Hence it is doing same work as back button in appbar.
           // When we click on cross button we want to go back on the signup page, storing the user data first.
           IconButton(
-            onPressed: () => Get.offAll(() => ELoginScreen()),
+            onPressed: () => Get.offAll(() => const ELoginScreen()),
             icon: Icon(CupertinoIcons.clear),
           ),
         ],
@@ -69,7 +69,14 @@ class EVerifyEmailScreen extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () => Get.to(() => ESuccessScreen()),
+                  onPressed: () => Get.to(
+                    () => ESuccessScreen(
+                      image: EImages.emailVerificationImage1,
+                      title: ETexts.yourAccountCreatedTitle,
+                      subtitle: ETexts.yourAccountCreatedSubTitle,
+                      onPressed: () => Get.offAll(() => const ELoginScreen()),
+                    ),
+                  ),
                   child: Text(ETexts.continue_),
                 ),
               ),

@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/common/styles/spacing_styles.dart';
-import 'package:mobile_app/features/authentication/screens/login/login.dart';
 
 import '../../../utlis/constants/image_strings.dart';
 import '../../../utlis/constants/sizes.dart';
 import '../../../utlis/constants/text_strings.dart';
 import '../../../utlis/helpers/helper_functions.dart';
-import 'package:get/get.dart';
 
 /// Success Screen a Screen which which will be used in various places throughout the application.
 /// It is better to create a common success screen.
 
 class ESuccessScreen extends StatelessWidget {
-  const ESuccessScreen({super.key});
+  const ESuccessScreen({super.key, required this.image, required this.title, required this.subtitle, this.onPressed});
+
+  // Strings variable
+  final String image, title, subtitle;
+
+  // action function variable
+  final VoidCallback? onPressed; // ? => making it optional
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +28,7 @@ class ESuccessScreen extends StatelessWidget {
             children: [
               /// Image
               Image(
-                image: const AssetImage(EImages.emailVerificationImage1),
+                image: AssetImage(image),
                 width: EHelperFunctions.screenWidth() * 0.8,
               ),
 
@@ -33,14 +37,14 @@ class ESuccessScreen extends StatelessWidget {
 
               /// Heading & Sub-heading
               Text(
-                ETexts.yourAccountCreatedTitle,
+                title,
                 style: Theme.of(context).textTheme.headlineMedium,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: ESizes.spaceBtwItems),
 
               Text(
-                ETexts.yourAccountCreatedSubTitle,
+                subtitle,
                 style: Theme.of(context).textTheme.labelMedium,
                 textAlign: TextAlign.center,
               ),
@@ -50,7 +54,7 @@ class ESuccessScreen extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () => Get.offAll(() => ELoginScreen()),
+                  onPressed: onPressed,
                   child: Text(ETexts.continue_),
                 ),
               ),
