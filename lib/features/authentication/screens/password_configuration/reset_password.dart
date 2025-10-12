@@ -51,7 +51,7 @@ class EResetPasswordScreen extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: (){},
+                onPressed: () => Get.offAll(() => ELoginScreen()),
                 child: Text(ETexts.done),
               ),
             ),
