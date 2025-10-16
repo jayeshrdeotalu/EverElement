@@ -5,17 +5,29 @@ class ECustomCurvedEdges extends CustomClipper<Path>{
   getClip(Size size) {
     // Will be creating a custom shape.
     var path = Path();
-    path.lineTo(0, size.height);
+    path.lineTo(0, size.height);  // Line to the bottom left
 
-    final firstCurve = Offset(0, size.height - 20);    // 20 will make the point go little higher.
-    final lastCurve = Offset(30, size.height - 20);
 
-    path.quadraticBezierTo(firstCurve.dx, firstCurve.dy, lastCurve.dx, lastCurve.dy);
-    
+    // two offset coordinate points to get curve
+    final firstCurveFirstPoint = Offset(0, size.height - 20);    // 20 will make the point go little higher.
+    final firstCurveSecondPoint = Offset(30, size.height - 20);
+    // Crafting curve using point
+    path.quadraticBezierTo(firstCurveFirstPoint.dx, firstCurveFirstPoint.dy, firstCurveSecondPoint.dx, firstCurveSecondPoint.dy);
+
+    // horizontal line near to bottom right
+    path.lineTo(size.width-30, size.height-20);
+
+    // two offset point to get second curve
+    final secondCurveFirstPoint = Offset(size.width, size.height - 20);    // 20 will make the point go little higher.
+    final secondCurveSecondPoint = Offset(size.width, size.height);
+    // Crafting curve using point
+    path.quadraticBezierTo(secondCurveFirstPoint.dx, secondCurveFirstPoint.dy, secondCurveSecondPoint.dx, secondCurveSecondPoint.dy);
+
+    // line to top right
     path.lineTo(size.width, 0);
+
     path.close();
     return path;
-
   }
 
   @override
