@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_app/common/widgets/custom_shapes/Widgets/curved_edges.dart';
-import 'package:mobile_app/utlis/constants/colors.dart';
-
+import '../../../../common/widgets/custom_shapes/Widgets/curved_edges_widgets.dart';
 import '../../../../common/widgets/custom_shapes/containers/circular_container.dart';
+import '../../../../utlis/constants/colors.dart';
 
 class EHomeScreen extends StatelessWidget {
   const EHomeScreen({super.key});
@@ -15,9 +14,8 @@ class EHomeScreen extends StatelessWidget {
           children: [
             // In the home screen, the first we create is a background shapes,
             // This are the custom shapes which make the ui more intutive
-            ClipPath(
-              clipper: ECustomCurvedEdges(),
-              child: Container(
+            ECurvedEdgeWidget(
+              widgetToClip: Container(
                 color: EColors.primary,
                 padding: const EdgeInsets.all(0),
                 child: SizedBox(

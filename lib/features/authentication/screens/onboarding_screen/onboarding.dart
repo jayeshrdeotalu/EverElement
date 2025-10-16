@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/features/authentication/controllers/onboarding/onboarding_controller.dart';
-import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
-import 'package:mobile_app/utlis/device/device_utility.dart';
-import 'package:mobile_app/utlis/helpers/helper_functions.dart';
-import 'package:mobile_app/utlis/constants/sizes.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import 'widgets/onboarding_dot_navigation.dart';
 import 'widgets/onboarding_next_button.dart';
