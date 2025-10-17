@@ -54,7 +54,12 @@ class ETexts{
   static const String resetPassword = "Reset Password";
   static const String done = "Done";
 
-  // -- Home Screen Texts
+
+  /// -- Home Screen Titles
+  static const String homeAppBarTitle = "Good Day for Shopping";
+  static const String homeAppBarSubTitle = "Jayesh Deotalu";
+
+  // -- Home Screen Text
   static const String home = "Home";
   static const String store = "Store";
   static const String wishlist = "Wishlist";
