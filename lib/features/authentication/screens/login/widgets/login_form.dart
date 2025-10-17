@@ -92,7 +92,7 @@ class LoginForm extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () =>  Get.to(() => const SignupScreen()),
+                onPressed: () =>  Get.to(() => const ESignupScreen()),
                 child: Text(ETexts.createAccount),
               ),
             ),

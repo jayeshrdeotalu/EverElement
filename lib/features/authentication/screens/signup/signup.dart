@@ -8,8 +8,8 @@ import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 
-class SignupScreen extends StatelessWidget {
-  const SignupScreen({super.key});
+class ESignupScreen extends StatelessWidget {
+  const ESignupScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class SignupScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
 
-      // Temporary... will be replaced with custom appbar...it adds back arrow by default
+      // Temporary... will be replaced with custom app_bar...it adds back arrow by default
       body: Padding(
         padding: EdgeInsets.all(ESizes.defaultSpace),
         child: SingleChildScrollView(
