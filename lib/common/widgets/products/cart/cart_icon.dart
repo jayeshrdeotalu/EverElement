@@ -26,7 +26,7 @@ class ECartCounterIcon extends StatelessWidget {
               color: EColors.black.withValues(alpha: 0.4),
               borderRadius: BorderRadius.circular(100)
             ),
-            child: Text('2', textAlign: TextAlign.center,
+            child: Text('0', textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelLarge!.apply(color: EColors.white),) , // TODO: Make the numbering dynamic
           ),
         )
