@@ -23,4 +23,7 @@ class EImages{
  static const String emailVerificationImage1 = "assets/images/signup_animations/email_verification_sent.gif";
  static const String emailVerificationImage2 = "assets/images/signup_animations/email_verification_successful.gif";
 
+ /// --------- Categories Images -------
+  static const String sportIcon = "assets/icons/Categories/sports_icon.png";
+
 }
