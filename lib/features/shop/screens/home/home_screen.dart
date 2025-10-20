@@ -53,46 +53,7 @@ class EHomeScreen extends StatelessWidget {
             ),
 
             /// Banner Slider.
-            Padding(
-              padding: const EdgeInsets.all(ESizes.defaultSpace),
-              // Consist of Banner and bottom point navigation
-              child: Column(
-                children: [
-                  // Adding Slider to glide the images ( auto and manual)
-                  CarouselSlider(
-                    items: [
-                      ERoundedRectImage(imageUrl: EImages.bannerImage1),
-                      ERoundedRectImage(imageUrl: EImages.bannerImage2),
-                      ERoundedRectImage(imageUrl: EImages.bannerImage3),
-                      ERoundedRectImage(imageUrl: EImages.bannerImage4),
-                    ],
-                    options: CarouselOptions(
-                      autoPlay: true,
-                      viewportFraction: 1, // It is 0.8 by default
-                    ),
-                  ),
-
-                  // Space between items
-                  const SizedBox(height: ESizes.spaceBtwItems),
-
-                  // Dot Navigation.
-                  // For this, we can have two ways to created a dot navigation.:
-                  // 1. Smooth page navigator : similar to the onboarding dot navigation
-                  // 2. Create custom dots widget.
-                  Row(
-                    children: [
-                      for(int i = 0; i < 4; i ++)
-                        const ECircularContainer(
-                          width: 20,
-                          height: 4,
-                          margin: EdgeInsets.only(right: 10),
-                          backgroundColor: EColors.green,
-                        ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            EPromoSlider(),
           ],
         ),
       ),
@@ -100,3 +61,76 @@ class EHomeScreen extends StatelessWidget {
   }
 }
 
+class EPromoSlider extends StatelessWidget {
+  const EPromoSlider({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+
+    // Creating instance of the controller
+    final controller = Get.put(EHomeController());
+
+    return Padding(
+      padding: const EdgeInsets.all(ESizes.defaultSpace),
+      // Consist of Banner and bottom point navigation
+      child: Column(
+        children: [
+          // Adding Slider to glide the images ( auto and manual)
+          CarouselSlider(
+            items: [
+              ERoundedRectImage(imageUrl: EImages.bannerImage1),
+              ERoundedRectImage(imageUrl: EImages.bannerImage2),
+              ERoundedRectImage(imageUrl: EImages.bannerImage3),
+              ERoundedRectImage(imageUrl: EImages.bannerImage4),
+            ],
+            options: CarouselOptions(
+              autoPlay: true,
+              viewportFraction: 1, // It is 0.8 by default
+              onPageChanged: (index, _) => controller.updatePageIndicator(index),
+            ),
+          ),
+    
+          // Space between items
+          const SizedBox(height: ESizes.spaceBtwItems),
+    
+          // Dot Navigation.
+          // For this, we can have two ways to created a dot navigation.:
+          // 1. Smooth page navigator : similar to the onboarding dot navigation
+          // 2. Create custom dots widget.
+          Obx(
+              () => Row(
+                mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                for(int i = 0; i < 4; i ++)
+                  ECircularContainer(
+                    width: 20,
+                    height: 4,
+                    margin: EdgeInsets.only(right: 10),
+                    // Assign the color according to the current index
+                    backgroundColor: controller.carousalCurrentIndex.value == i? EColors.primary: Colors.grey,
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class EHomeController extends GetxController {
+
+  // Create the instance of the controller
+  static EHomeController get instance => Get.find();
+
+  // Define the page index
+  final Rx<int> carousalCurrentIndex = 0.obs;
+
+  // Update the value of carousal index
+  void updatePageIndicator(index){
+    carousalCurrentIndex.value = index;
+  }
+}
