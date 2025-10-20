@@ -36,6 +36,8 @@ dependencies:
 
 
   # Product Specific
+  # For Box/Banner Slider
+  carousel_slider: ^5.1.1
 
 
 #----------------------------------- ./ PACKAGES END ---------------------------#
@@ -58,6 +60,7 @@ flutter:
     - assets/images/onboarding_animations/
     - assets/images/signup_animations/
     - assets/icons/Categories/
+    - assets/images/banners/
 #    - assets/icons/brands
 
 

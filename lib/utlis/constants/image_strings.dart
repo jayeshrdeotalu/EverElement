@@ -31,4 +31,12 @@ class EImages{
   static const String medicineIcon = "assets/icons/Categories/medicine.png";
   static const String furnitureIcon = "assets/icons/Categories/furniture.png";
 
+  /// -------- Banner Images -----------
+  static const String bannerImage1 = "assets/images/banners/banner_1.png";
+  static const String bannerImage2 = "assets/images/banners/banner_2.jpeg";
+  static const String bannerImage3 = "assets/images/banners/banner_3.png";
+  static const String bannerImage4 = "assets/images/banners/banner_4.png";
+  static const String bannerImage5 = "assets/images/banners/banner_5.jpg";
+  static const String bannerImage6 = "";
+
 }
