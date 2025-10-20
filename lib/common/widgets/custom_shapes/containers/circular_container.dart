@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 class ECircularContainer extends StatelessWidget {
   const ECircularContainer({
-    super.key, this.width = 400, this.height = 400, this.child,  this.radius = 400, this.padding = 0, required this.backgroundColor,
+    super.key, this.width = 400, this.height = 400, this.child,  this.radius = 400, this.padding = 0, this.backgroundColor,
   });
 
   final double? width, height;
   final double padding, radius;
   final Widget? child;
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {

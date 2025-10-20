@@ -25,5 +25,10 @@ class EImages{
 
  /// --------- Categories Images -------
   static const String sportIcon = "assets/icons/Categories/sports_icon.png";
+  static const String electronicsIcon = "assets/icons/Categories/electronics.png";
+  static const String fashionIcon = "assets/icons/Categories/furniture.png";
+  static const String beautyIcon = "assets/icons/Categories/beauty.png";
+  static const String medicineIcon = "assets/icons/Categories/medicine.png";
+  static const String furnitureIcon = "assets/icons/Categories/furniture.png";
 
 }
