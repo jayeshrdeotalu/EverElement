@@ -57,5 +57,6 @@ class EColors{
   static const Color softGrey = Color(0xFFF4F4F4); // 0xFF i required to add before the color code in dart...which indentifies the hexadecimal color format
   static const Color lightGrey = Color(0xFFF9F9F9); // 0xFF i required to add before the color code in dart...which indentifies the hexadecimal color format
   static const Color white = Color(0xFFFFFFFF); // 0xFF i required to add before the color code in dart...which indentifies the hexadecimal color format
+  static const Color green = Colors.green; // 0xFF i required to add before the color code in dart...which indentifies the hexadecimal color format
 
 }

@@ -1,3 +1,4 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/circular_container.dart';
@@ -46,8 +47,6 @@ class EHomeScreen extends StatelessWidget {
                   SizedBox(height: ESizes.spaceBtwSections),
 
                   /// Categories (horizontal list view)
-                  // Need padding on the left side but not at the right side.
-                  // This section contains a heading , with view all button(optional) on the right side
                   EHomeCategories(),
                 ],
               ),
@@ -56,7 +55,43 @@ class EHomeScreen extends StatelessWidget {
             /// Banner Slider.
             Padding(
               padding: const EdgeInsets.all(ESizes.defaultSpace),
-              child: ERoundedImage(imageUrl: EImages.bannerImage1,),
+              // Consist of Banner and bottom point navigation
+              child: Column(
+                children: [
+                  // Adding Slider to glide the images ( auto and manual)
+                  CarouselSlider(
+                    items: [
+                      ERoundedRectImage(imageUrl: EImages.bannerImage1),
+                      ERoundedRectImage(imageUrl: EImages.bannerImage2),
+                      ERoundedRectImage(imageUrl: EImages.bannerImage3),
+                      ERoundedRectImage(imageUrl: EImages.bannerImage4),
+                    ],
+                    options: CarouselOptions(
+                      autoPlay: true,
+                      viewportFraction: 1, // It is 0.8 by default
+                    ),
+                  ),
+
+                  // Space between items
+                  const SizedBox(height: ESizes.spaceBtwItems),
+
+                  // Dot Navigation.
+                  // For this, we can have two ways to created a dot navigation.:
+                  // 1. Smooth page navigator : similar to the onboarding dot navigation
+                  // 2. Create custom dots widget.
+                  Row(
+                    children: [
+                      for(int i = 0; i < 4; i ++)
+                        const ECircularContainer(
+                          width: 20,
+                          height: 4,
+                          margin: EdgeInsets.only(right: 10),
+                          backgroundColor: EColors.green,
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),

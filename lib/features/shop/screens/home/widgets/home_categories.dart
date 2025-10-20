@@ -13,6 +13,8 @@ class EHomeCategories extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
+      // Need padding on the left side but not at the right side.
+      // This section contains a heading , with view all button(optional) on the right side
       padding: const EdgeInsets.only(left: ESizes.defaultSpace),
       child: Column(
         children: [
