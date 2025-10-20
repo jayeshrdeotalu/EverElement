@@ -77,4 +77,11 @@ class ESizes {
 
   // Grid view spacing
   static const double gridViewSpacing = 16.0;
+
+  // Header Container Height
+  static const double primaryHeaderContainerHeight = 400;
+
+  // Category Icon Size
+  static const double categoryIconSize = 56.0;
+
 }

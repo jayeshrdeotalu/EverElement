@@ -29,10 +29,10 @@ class EImageTextWidget extends StatelessWidget {
           children: [
             // Circular Icon
             ECircularContainer(
-              height: 56,
-              width: 56,
+              height: ESizes.categoryIconSize,
+              width: ESizes.categoryIconSize,
               padding: ESizes.sm,
-              radius: 56,
+              radius: ESizes.categoryIconSize,
               backgroundColor: backgroundColor ?? (dark ? EColors.dark: EColors.white),
               child: Center(
                 // Contains the image
@@ -46,7 +46,7 @@ class EImageTextWidget extends StatelessWidget {
             // text below the icon
             // Need to wrap the text widget to sized box widget so that the text remain in fixed width
             SizedBox(
-                width: 55,
+                width: ESizes.categoryIconSize-1,
                 child: Text(imageTitle, style: Theme.of(context).textTheme.labelMedium!.apply(color: textColor), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,))
           ],
         ),

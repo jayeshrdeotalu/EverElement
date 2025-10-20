@@ -47,8 +47,6 @@ class EHomeScreen extends StatelessWidget {
                   /// Categories (horizontal list view)
                   // Need padding on the left side but not at the right side.
                   // This section contains a heading , with view all button(optional) on the right side
-
-                  // Heading
                   EHomeCategories(),
                 ],
               ),
