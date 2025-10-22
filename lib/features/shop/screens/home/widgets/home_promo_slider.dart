@@ -50,6 +50,7 @@ class EPromoSlider extends StatelessWidget {
           // EPromoSliderDotNavigationUsingRowWidget(banners: banners, controller: controller),
 
           /// Using Smooth Page Navigator
+          // This gives more animated feel to the application
           EPromoSliderDotNavigationUsingSmoothIndicator(controller: controller, banners: banners),
         ],
       ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/circular_container.dart';
 import 'package:mobile_app/common/widgets/image_text/image_text.dart';
+import 'package:mobile_app/common/widgets/products/product_cards/product_card_vertical.dart';
 import 'package:mobile_app/features/authentication/screens/login/login.dart';
 import 'package:mobile_app/features/shop/screens/home/widgets/home_app_bar.dart';
 import 'package:mobile_app/features/shop/screens/home/widgets/home_categories.dart';
@@ -62,6 +63,11 @@ class EHomeScreen extends StatelessWidget {
                 EImages.bannerImage4,
               ],
             ),
+
+            /// Sample Vertical Card
+            EProductCardVertical(),
+
+
           ],
         ),
       ),

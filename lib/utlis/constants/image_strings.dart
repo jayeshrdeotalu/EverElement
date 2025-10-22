@@ -39,4 +39,11 @@ class EImages{
   static const String bannerImage5 = "assets/images/banners/banner_5.jpg";
   static const String bannerImage6 = "";
 
+  /// -------- Product Images
+  static const String productImage1 = "assets/images/Products/product_image_1.png";
+  static const String productImage2 = "assets/images/Products/product_image_2.png";
+  static const String productImage3 = "assets/images/Products/product_image_3.png";
+  static const String productImage4 = "assets/images/Products/product_image_4.png";
+  static const String productImage5 = "assets/images/Products/product_image_5.png";
+
 }
