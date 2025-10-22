@@ -54,7 +54,9 @@ class EProductCardVertical extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: ESizes.sm, vertical: ESizes.xs),
                     child: Text('25', style: Theme.of(context).textTheme.labelLarge!.apply(color: EColors.black),),
                   ),
-                )
+                ),
+
+                
               ],
             ),
           )
