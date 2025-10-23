@@ -4,6 +4,7 @@ import 'package:mobile_app/common/styles/shadows.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_rect_image.dart';
 import 'package:mobile_app/common/widgets/icons/circular_icons.dart';
+import 'package:mobile_app/common/widgets/texts/product_title.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
@@ -73,20 +74,77 @@ class EProductCardVertical extends StatelessWidget {
             ),
           ),
 
-          /// Product Price. details and Add to Cart Button
-          Padding(padding: const EdgeInsetsGeometry.only(left: ESizes.sm),
+          // Space between
+          const SizedBox(height: ESizes.spaceBtwItems / 2),
 
-          child: Column(
-            children: [
-              // Product title
-              Text("Very Good Cream",
-              textAlign: TextAlign.left,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
-              style: Theme.of(context).textTheme.labelLarge,)
-              //
-            ],
-          ),)
+          /// Product Price. details and Add to Cart Button
+          Padding(
+            padding: const EdgeInsetsGeometry.only(left: ESizes.sm),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Product title
+                EProductTitle(title: "Fair & Lovely"),
+
+                // Space between
+                const SizedBox(height: ESizes.spaceBtwItems / 2),
+
+                Row(
+                  children: [
+                    // Brand Name
+                    Text(
+                      "Nike",
+                      style: Theme.of(context).textTheme.labelMedium,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+
+                    // Space between
+                    const SizedBox(width: ESizes.xs),
+
+                    // Brand Logo
+                    const Icon(
+                      Iconsax.verify5,
+                      color: EColors.primary,
+                      size: ESizes.iconXs,
+                    ),
+                  ],
+                ),
+
+                /// Spacer Widget: It will utilise the maximum space given to the widget.
+                // The card can be of different lengths, it can cause uneven between. hence using spacer
+                // Spacer(),
+
+                /// Price and Add to cart button.
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Price
+                    Text(
+                      "₹1599",
+                      style: Theme.of(context).textTheme.headlineMedium,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+
+                    // Add to cart button
+                    Container(
+                      width: ESizes.iconLg * 1.2,
+                      height: ESizes.iconLg * 1.2,
+                      decoration: BoxDecoration(
+                        color: EColors.dark,
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(ESizes.cardRadiusMd),
+                          bottomRight: Radius.circular(ESizes.productImageRadius),
+                        )
+                      ),
+                      child: Icon(Iconsax.add, color: EColors.white,),
+                    )
+                  ],
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
