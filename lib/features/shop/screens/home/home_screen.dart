@@ -55,7 +55,7 @@ class EHomeScreen extends StatelessWidget {
             ),
 
             /// Banner Slider.
-            EPromoSlider(
+            const EPromoSlider(
               banners: [
                 EImages.bannerImage1,
                 EImages.bannerImage2,
@@ -65,9 +65,25 @@ class EHomeScreen extends StatelessWidget {
             ),
 
             /// Sample Vertical Card
-            EProductCardVertical(),
+            // EProductCardVertical(),
 
+            // Space between sections
+            const SizedBox(height: ESizes.spaceBtwSections),
 
+            /// Grid Layout
+            GridView.builder(
+              itemCount: 4,
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,  // To take on the space needed
+              physics: const NeverScrollableScrollPhysics(), // we already have the page scrollabe, no need of another scrollable
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2, // No of items to display
+                mainAxisSpacing: ESizes.gridViewSpacing,
+                crossAxisSpacing: ESizes.gridViewSpacing,
+                mainAxisExtent: 288,
+              ),
+              itemBuilder: (_, index) => EProductCardVertical(),
+            ),
           ],
         ),
       ),
