@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/circular_container.dart';
 import 'package:mobile_app/common/widgets/image_text/image_text.dart';
+import 'package:mobile_app/common/widgets/layouts/grid_layout.dart';
 import 'package:mobile_app/common/widgets/products/product_cards/product_card_vertical.dart';
 import 'package:mobile_app/features/authentication/screens/login/login.dart';
 import 'package:mobile_app/features/shop/screens/home/widgets/home_app_bar.dart';
@@ -71,19 +72,8 @@ class EHomeScreen extends StatelessWidget {
             const SizedBox(height: ESizes.spaceBtwSections),
 
             /// Grid Layout
-            GridView.builder(
-              itemCount: 4,
-              padding: EdgeInsets.zero,
-              shrinkWrap: true,  // To take on the space needed
-              physics: const NeverScrollableScrollPhysics(), // we already have the page scrollabe, no need of another scrollable
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2, // No of items to display
-                mainAxisSpacing: ESizes.gridViewSpacing,
-                crossAxisSpacing: ESizes.gridViewSpacing,
-                mainAxisExtent: 288,
-              ),
-              itemBuilder: (_, index) => EProductCardVertical(),
-            ),
+           EGridLayout(itemCount: 4, itemBuilder: (_, index) => EProductCardVertical()),
+
           ],
         ),
       ),
