@@ -30,7 +30,9 @@ class EProductCardVertical extends StatelessWidget {
         padding: EdgeInsets.all(1),
         decoration: BoxDecoration(
           boxShadow: [EShadowStyle.verticalProductShadow],
-          borderRadius: BorderRadiusGeometry.circular(ESizes.productImageRadius),
+          borderRadius: BorderRadiusGeometry.circular(
+            ESizes.productImageRadius,
+          ),
           color: dark ? EColors.darkerGrey : Colors.white,
         ),
 
@@ -44,7 +46,12 @@ class EProductCardVertical extends StatelessWidget {
               child: Stack(
                 children: [
                   // Thumbnail
-                  const ERoundedRectImage(imageUrl: EImages.productImage1),
+                  SizedBox(
+                    width: double.infinity,
+                    child: const ERoundedRectImage(
+                      imageUrl: EImages.productImage5,
+                    ),
+                  ),
 
                   // Sale Tag/ discount tag
                   Positioned(
@@ -124,7 +131,6 @@ class EProductCardVertical extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: ESizes.sm),
               child: Row(
-
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   // Price
@@ -135,14 +141,14 @@ class EProductCardVertical extends StatelessWidget {
                     width: ESizes.iconLg * 1.2,
                     height: ESizes.iconLg * 1.2,
                     decoration: BoxDecoration(
-                        color: EColors.dark,
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(ESizes.cardRadiusMd),
-                          bottomRight: Radius.circular(ESizes.productImageRadius),
-                        )
+                      color: EColors.dark,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(ESizes.cardRadiusMd),
+                        bottomRight: Radius.circular(ESizes.productImageRadius),
+                      ),
                     ),
-                    child: Icon(Iconsax.add, color: EColors.white,),
-                  )
+                    child: Icon(Iconsax.add, color: EColors.white),
+                  ),
                 ],
               ),
             ),

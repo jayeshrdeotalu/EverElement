@@ -11,7 +11,7 @@ class ERoundedRectImage extends StatelessWidget {
     this.applyImageRadius = true,
     this.isNetworkImage = false,
     this.border,
-    this.backgroundColor = EColors.light,
+    this.backgroundColor,
     this.fit = BoxFit.contain,
     this.padding,
     this.onPressed,
@@ -22,7 +22,7 @@ class ERoundedRectImage extends StatelessWidget {
   final String imageUrl;
   final bool applyImageRadius, isNetworkImage;
   final BoxBorder? border;
-  final Color backgroundColor;
+  final Color? backgroundColor;
   final BoxFit? fit;
   final EdgeInsetsGeometry? padding;
   final VoidCallback? onPressed;
