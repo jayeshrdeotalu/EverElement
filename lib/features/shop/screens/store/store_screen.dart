@@ -5,6 +5,12 @@ class EStoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      /// This screen is divided into two parts.
+      /// 1. Search and Feature Brands window
+      /// 2.  Categories and products.
+
+
+    );
   }
 }

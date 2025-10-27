@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_app/features/authentication/screens/login/login.dart';
 import 'package:mobile_app/utlis/theme/theme.dart';
 import 'package:mobile_app/features/authentication/screens/onboarding_screen/onboarding.dart';
 import 'package:get/get.dart';
@@ -15,7 +16,8 @@ class App extends StatelessWidget {
       // When the theme mode is light, the styles and theme in this theme data will be reflected
       darkTheme: EAppTheme.darkTheme, // Same as above for the dark theme.
 
-      home: const OnBoardingScreen(),
+      // home: const OnBoardingScreen(),
+      home: const ELoginScreen(),
 
     );
   }

@@ -4,6 +4,7 @@ import 'package:mobile_app/common/styles/shadows.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_rect_image.dart';
 import 'package:mobile_app/common/widgets/icons/circular_icons.dart';
+import 'package:mobile_app/common/widgets/texts/product_price.dart';
 import 'package:mobile_app/common/widgets/texts/product_title.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
@@ -121,12 +122,7 @@ class EProductCardVertical extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       // Price
-                      Text(
-                        "₹1599",
-                        style: Theme.of(context).textTheme.headlineMedium,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      EProductPriceText(price: '1250'),
 
                       // Add to cart button
                       Container(

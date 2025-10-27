@@ -71,6 +71,10 @@ class EHomeScreen extends StatelessWidget {
             // Space between sections
             const SizedBox(height: ESizes.spaceBtwSections),
 
+            // Show Popular Products screen
+            ESectionHeading(heading: 'Popular Products', onPressed: (){},),
+            SizedBox(height: ESizes.spaceBtwItems),
+
             /// Grid Layout
            EGridLayout(itemCount: 4, itemBuilder: (_, index) => EProductCardVertical()),
 
