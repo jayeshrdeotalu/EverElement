@@ -112,33 +112,37 @@ class EProductCardVertical extends StatelessWidget {
                       ),
                     ],
                   ),
+                ],
+              ),
+            ),
 
-                  /// Spacer Widget: It will utilise the maximum space given to the widget.
-                  // The card can be of different lengths, it can cause uneven between. hence using spacer
-                  // Spacer(),
+            /// Spacer Widget: It will utilise the maximum space given to the widget.
+            // The card can be of different lengths, it can cause uneven between. hence using spacer
+            Spacer(),
 
-                  /// Price and Add to cart button.
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // Price
-                      EProductPriceText(price: '1250'),
+            /// Price and Add to cart button.
+            Padding(
+              padding: const EdgeInsets.only(left: ESizes.sm),
+              child: Row(
 
-                      // Add to cart button
-                      Container(
-                        width: ESizes.iconLg * 1.2,
-                        height: ESizes.iconLg * 1.2,
-                        decoration: BoxDecoration(
-                          color: EColors.dark,
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(ESizes.cardRadiusMd),
-                            bottomRight: Radius.circular(ESizes.productImageRadius),
-                          )
-                        ),
-                        child: Icon(Iconsax.add, color: EColors.white,),
-                      )
-                    ],
-                  ),
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // Price
+                  EProductPriceText(price: '1250'),
+
+                  // Add to cart button
+                  Container(
+                    width: ESizes.iconLg * 1.2,
+                    height: ESizes.iconLg * 1.2,
+                    decoration: BoxDecoration(
+                        color: EColors.dark,
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(ESizes.cardRadiusMd),
+                          bottomRight: Radius.circular(ESizes.productImageRadius),
+                        )
+                    ),
+                    child: Icon(Iconsax.add, color: EColors.white,),
+                  )
                 ],
               ),
             ),
