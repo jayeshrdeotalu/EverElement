@@ -35,7 +35,6 @@ class EHomeAppBar extends StatelessWidget {
         // To make a cart menu, we will be needing a stack property to stack icons.
         ECartCounterIcon(
           onPressed: () {},
-          iconColor: EColors.white,
         )
       ],
     );

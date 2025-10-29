@@ -1,23 +1,15 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:mobile_app/common/widgets/custom_shapes/containers/circular_container.dart';
-import 'package:mobile_app/common/widgets/image_text/image_text.dart';
 import 'package:mobile_app/common/widgets/layouts/grid_layout.dart';
 import 'package:mobile_app/common/widgets/products/product_cards/product_card_vertical.dart';
-import 'package:mobile_app/features/authentication/screens/login/login.dart';
 import 'package:mobile_app/features/shop/screens/home/widgets/home_app_bar.dart';
 import 'package:mobile_app/features/shop/screens/home/widgets/home_categories.dart';
 import 'package:mobile_app/features/shop/screens/home/widgets/home_promo_slider.dart';
-import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
-import 'package:mobile_app/utlis/helpers/helper_functions.dart';
-import '../../../../common/widgets/custom_shapes/containers/rounded_rect_image.dart';
 import '../../../../common/widgets/main_screen/primary_header_container.dart';
 import '../../../../common/widgets/search_bar_container/search_bar_container.dart';
 import '../../../../common/widgets/texts/section_heading.dart';
 import '../../../../utlis/constants/image_strings.dart';
-import 'package:get/get.dart';
 
 class EHomeScreen extends StatelessWidget {
   const EHomeScreen({super.key});
@@ -38,19 +30,19 @@ class EHomeScreen extends StatelessWidget {
                   const EHomeAppBar(),
 
                   // Space between sections
-                  SizedBox(height: ESizes.spaceBtwSections),
+                  const SizedBox(height: ESizes.spaceBtwSections),
 
                   /// Search Bar Widget
-                  ESearchBarContainer(
+                  const ESearchBarContainer(
                     placeholder: "Search in Store",
                     icon: Iconsax.search_normal,
                   ),
 
                   // Space between sections
-                  SizedBox(height: ESizes.spaceBtwSections),
+                  const SizedBox(height: ESizes.spaceBtwSections),
 
                   /// Categories (horizontal list view)
-                  EHomeCategories(),
+                  const EHomeCategories(),
                 ],
               ),
             ),
@@ -72,8 +64,8 @@ class EHomeScreen extends StatelessWidget {
             const SizedBox(height: ESizes.spaceBtwSections),
 
             // Show Popular Products screen
-            ESectionHeading(heading: 'Popular Products', onPressed: (){},),
-            SizedBox(height: ESizes.spaceBtwItems),
+            const ESectionHeading(heading: 'Popular Products',),
+            const SizedBox(height: ESizes.spaceBtwItems),
 
             /// Grid Layout
            EGridLayout(itemCount: 4, itemBuilder: (_, index) => EProductCardVertical()),
