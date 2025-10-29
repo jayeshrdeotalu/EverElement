@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
 import 'package:mobile_app/common/widgets/products/cart/cart_icon.dart';
+import 'package:mobile_app/common/widgets/search_bar_container/search_bar_container.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
+import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 
 class EStoreScreen extends StatelessWidget {
@@ -18,14 +20,38 @@ class EStoreScreen extends StatelessWidget {
       /// 2.  Categories and products.
 
       appBar: EAppBar(
-        title: Text('Store'),
+        title: Text('Store',
+        style: Theme.of(context).textTheme.headlineMedium,),
         actions: [
           /// Cart icon button
           ECartCounterIcon(onPressed: (){},)
         ],
       ),
 
+      /// Body: Nested Scroll View
+      body: NestedScrollView(headerSliverBuilder: (_, isInnerBoxScrollable) {
+        return[ SliverAppBar(
+          automaticallyImplyLeading: false, // to remove the back button
+          pinned: true, // Make it unmovable
+          floating: true, // make it float
+          backgroundColor: dark? EColors.black: Colors.white,
+          expandedHeight: 440,
+          
+          flexibleSpace: Padding(padding: EdgeInsetsGeometry.all(ESizes.defaultSpace),
+          // cant use column as it has a bound able height so might get a error,
+            // hence using a listview with scrolling off.
+            child: ListView(
+              shrinkWrap: true, // to make it use only the space required by the child widgets
+              physics: NeverScrollableScrollPhysics(),
+              children: [
+                ESearchBarContainer(placeholder: "Search in Store", showBackgroundColor: false,),
+                // Space between sections.
+                SizedBox(height: ESizes.spaceBtwSections),
 
+              ],
+          ),),
+        )];
+      }, body: Container()),
 
     );
   }
