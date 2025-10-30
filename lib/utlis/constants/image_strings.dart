@@ -46,4 +46,6 @@ class EImages{
   static const String productImage4 = "assets/images/Products/product_image_4.png";
   static const String productImage5 = "assets/images/Products/product_image_5.png";
 
+  /// -------- Brands Icons -----------
+  static const String clothIcon = "assets/icons/brands/cloth_icon.png";
 }

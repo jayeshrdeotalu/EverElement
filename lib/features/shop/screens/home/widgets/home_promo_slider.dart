@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:mobile_app/features/shop/screens/home/widgets/promo_slider_dot_navigation.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../../../common/widgets/custom_shapes/containers/circular_container.dart';
-import '../../../../../common/widgets/custom_shapes/containers/rounded_rect_image.dart';
+import '../../../../../common/widgets/images/rounded_rect_image.dart';
 import '../../../../../utlis/constants/colors.dart';
 import '../../../../../utlis/constants/image_strings.dart';
 import '../../../../../utlis/constants/sizes.dart';

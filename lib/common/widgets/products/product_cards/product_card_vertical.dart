@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/styles/shadows.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_container.dart';
-import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_rect_image.dart';
+import 'package:mobile_app/common/widgets/images/rounded_rect_image.dart';
 import 'package:mobile_app/common/widgets/icons/circular_icons.dart';
 import 'package:mobile_app/common/widgets/texts/product_price.dart';
 import 'package:mobile_app/common/widgets/texts/product_title.dart';

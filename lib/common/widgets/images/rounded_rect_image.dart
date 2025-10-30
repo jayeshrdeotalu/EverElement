@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../utlis/constants/colors.dart';
-import '../../../../utlis/constants/sizes.dart';
+import '../../../utlis/constants/colors.dart';
+import '../../../utlis/constants/sizes.dart';
 
 class ERoundedRectImage extends StatelessWidget {
   const ERoundedRectImage({

@@ -13,12 +13,16 @@ class ESearchBarContainer extends StatelessWidget {
     this.showBackgroundColor = true,
     this.showBorder = true,
     this.onTap,
+    this.padding = const EdgeInsetsGeometry.symmetric(
+      horizontal: ESizes.defaultSpace,
+    ),
   });
 
   final String placeholder;
   final IconData? icon;
   final bool showBackgroundColor, showBorder;
   final VoidCallback? onTap;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,7 @@ class ESearchBarContainer extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: ESizes.defaultSpace),
+        padding: padding,
         child: Container(
           width: EDeviceUtils.getScreenWidth(context),
           padding: EdgeInsetsGeometry.all(ESizes.md),

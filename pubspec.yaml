@@ -62,8 +62,7 @@ flutter:
     - assets/icons/Categories/
     - assets/images/banners/
     - assets/images/Products/
-#    - assets/icons/brands
-
+    - assets/icons/brands/
 
   #----------------------------------- FONTS -----------------------------------#
 

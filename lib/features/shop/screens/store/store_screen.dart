@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
+import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_container.dart';
+import 'package:mobile_app/common/widgets/images/rounded_rect_image.dart';
 import 'package:mobile_app/common/widgets/products/cart/cart_icon.dart';
 import 'package:mobile_app/common/widgets/search_bar_container/search_bar_container.dart';
+import 'package:mobile_app/common/widgets/texts/section_heading.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
+import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 
@@ -44,10 +48,39 @@ class EStoreScreen extends StatelessWidget {
               shrinkWrap: true, // to make it use only the space required by the child widgets
               physics: NeverScrollableScrollPhysics(),
               children: [
-                ESearchBarContainer(placeholder: "Search in Store", showBackgroundColor: false,),
+                ESearchBarContainer(placeholder: "Search in Store", showBackgroundColor: false, padding: EdgeInsetsGeometry.zero,),
                 // Space between sections.
                 SizedBox(height: ESizes.spaceBtwSections),
 
+                /// Featured brands
+                // Section Heading
+                ESectionHeading(heading: 'Featured Brands', onPressed: (){}),
+
+                // Custom Brand
+                ERoundedContainer(
+                  padding: EdgeInsetsGeometry.all(ESizes.sm),
+                  showBorder: true,
+                  backGroundColor: EColors.transparent,
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 56,
+                        height: 56,
+                        padding: EdgeInsetsGeometry.all(ESizes.sm),
+                        decoration: BoxDecoration(
+                          color: dark? EColors.black: Colors.white,
+                          borderRadius: BorderRadius.circular(100)
+                        ),
+                        child: Image(image: AssetImage(EImages.clothIcon),
+                        color: dark? Colors.white: EColors.black,
+                        fit: BoxFit.contain,),
+                      ),
+
+                      // ERoundedRectImage(imageUrl: imageUrl)
+                    ],
+                  ),
+
+                )
               ],
           ),),
         )];
