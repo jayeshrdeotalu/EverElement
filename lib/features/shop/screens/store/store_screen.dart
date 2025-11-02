@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_container.dart';
+import 'package:mobile_app/common/widgets/images/circular_image.dart';
 import 'package:mobile_app/common/widgets/images/rounded_rect_image.dart';
 import 'package:mobile_app/common/widgets/products/cart/cart_icon.dart';
 import 'package:mobile_app/common/widgets/search_bar_container/search_bar_container.dart';
@@ -63,18 +64,10 @@ class EStoreScreen extends StatelessWidget {
                   backGroundColor: EColors.transparent,
                   child: Row(
                     children: [
-                      Container(
-                        width: 56,
-                        height: 56,
-                        padding: EdgeInsetsGeometry.all(ESizes.sm),
-                        decoration: BoxDecoration(
-                          color: dark? EColors.black: Colors.white,
-                          borderRadius: BorderRadius.circular(100)
-                        ),
-                        child: Image(image: AssetImage(EImages.clothIcon),
-                        color: dark? Colors.white: EColors.black,
-                        fit: BoxFit.contain,),
-                      ),
+                      /// Brand Icon in Circular Container
+                      ECircularImage(imageUrl: EImages.clothIcon,
+                      backgroundColor: EColors.transparent,
+                      overlayColor: dark? EColors.white: EColors.black,)
 
                       // ERoundedRectImage(imageUrl: imageUrl)
                     ],
