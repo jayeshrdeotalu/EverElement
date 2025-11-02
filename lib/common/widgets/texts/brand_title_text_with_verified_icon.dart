@@ -28,12 +28,14 @@ class EBrandTitleTextWithVerifiedIcon extends StatelessWidget {
     return Row(
       children: [
         // Brand Name
-        EBrandTitleText(
-          title: title,
-          textColor: textColor,
-          maxLines: maxLines,
-          textAlign: textAlign,
-          brandTextSizes: brandTextSizes,
+        Flexible(
+          child: EBrandTitleText(
+            title: title,
+            textColor: textColor,
+            maxLines: maxLines,
+            textAlign: textAlign,
+            brandTextSizes: brandTextSizes,
+          ),
         ),
 
         // Space between
