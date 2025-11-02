@@ -67,9 +67,15 @@ class EStoreScreen extends StatelessWidget {
                       /// Brand Icon in Circular Container
                       ECircularImage(imageUrl: EImages.clothIcon,
                       backgroundColor: EColors.transparent,
-                      overlayColor: dark? EColors.white: EColors.black,)
+                      overlayColor: dark? EColors.white: EColors.black,),
 
-                      // ERoundedRectImage(imageUrl: imageUrl)
+                      /// --- Text
+                      // Need to wrap as the text might get long
+                      Column(
+                        children: [
+
+                        ],
+                      )
                     ],
                   ),
 

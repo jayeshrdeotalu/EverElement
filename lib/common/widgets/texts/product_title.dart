@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-class EProductTitle extends StatelessWidget {
-  const EProductTitle({
+class EProductTitleText extends StatelessWidget {
+  const EProductTitleText({
     super.key,
     required this.title,
-    this.isTitleBold = false, this.maxLine, this.textAlign = TextAlign.left,
+    this.isTitleBold = false,
+    this.maxLine,
+    this.textAlign = TextAlign.left,
   });
 
   final String title;

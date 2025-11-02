@@ -11,6 +11,8 @@ import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 
+import '../../texts/brand_title_text_with_verified_icon.dart';
+
 class EProductCardVertical extends StatelessWidget {
   const EProductCardVertical({super.key});
 
@@ -93,32 +95,12 @@ class EProductCardVertical extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Product title
-                  EProductTitle(title: "Fair & Lovely"),
+                  EProductTitleText(title: "Fair & Lovely"),
 
                   // Space between
                   const SizedBox(height: ESizes.spaceBtwItems / 2),
 
-                  Row(
-                    children: [
-                      // Brand Name
-                      Text(
-                        "Nike",
-                        style: Theme.of(context).textTheme.labelMedium,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-
-                      // Space between
-                      const SizedBox(width: ESizes.xs),
-
-                      // Brand Logo
-                      const Icon(
-                        Iconsax.verify5,
-                        color: EColors.primary,
-                        size: ESizes.iconXs,
-                      ),
-                    ],
-                  ),
+                  EBrandTitleTextWithVerifiedIcon(title: 'Nike',),
                 ],
               ),
             ),
