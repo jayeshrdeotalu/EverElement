@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import '../../../utlis/constants/enums.dart';
 
 class EBrandTitleText extends StatelessWidget {
@@ -13,9 +12,9 @@ class EBrandTitleText extends StatelessWidget {
   });
 
   final String title;
-  final int? maxLines;
+  final int maxLines;
   final Color? textColor;
-  final TextAlign? textAlign;
+  final TextAlign textAlign;
   final TextSizes brandTextSizes;
 
   @override

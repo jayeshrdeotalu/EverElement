@@ -5,6 +5,7 @@ import 'package:mobile_app/common/widgets/images/circular_image.dart';
 import 'package:mobile_app/common/widgets/images/rounded_rect_image.dart';
 import 'package:mobile_app/common/widgets/products/cart/cart_icon.dart';
 import 'package:mobile_app/common/widgets/search_bar_container/search_bar_container.dart';
+import 'package:mobile_app/common/widgets/texts/brand_title_text_with_verified_icon.dart';
 import 'package:mobile_app/common/widgets/texts/section_heading.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
@@ -73,6 +74,7 @@ class EStoreScreen extends StatelessWidget {
                       // Need to wrap as the text might get long
                       Column(
                         children: [
+                          EBrandTitleTextWithVerifiedIcon(title: "Nike"),
 
                         ],
                       )

@@ -18,14 +18,15 @@ class EBrandTitleTextWithVerifiedIcon extends StatelessWidget {
   });
 
   final String title;
-  final int? maxLines;
+  final int maxLines;
   final Color? textColor, iconColor;
-  final TextAlign? textAlign;
+  final TextAlign textAlign;
   final TextSizes brandTextSizes;
 
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         // Brand Name
         Flexible(
