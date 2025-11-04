@@ -26,7 +26,7 @@ class EGridLayout extends StatelessWidget {
         crossAxisCount: 2, // No of items to display
         mainAxisSpacing: ESizes.gridViewSpacing,
         crossAxisSpacing: ESizes.gridViewSpacing,
-        mainAxisExtent: 288,
+        mainAxisExtent: mainAxisExtent,
       ),
       itemBuilder: itemBuilder,
     );
