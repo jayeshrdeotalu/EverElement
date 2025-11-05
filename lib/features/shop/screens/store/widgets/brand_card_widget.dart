@@ -35,21 +35,25 @@ class EBrandCardWidget extends StatelessWidget {
 
             /// --- Text
             // Need to wrap as the text might get long
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                EBrandTitleTextWithVerifiedIcon(
-                  title: "Nike",
-                  brandTextSizes: TextSizes.large,
-                ),
+            // Wrapped with expanded to allow overflow measures
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,  // To make the text at centre of the coloumn
+                children: [
+                  EBrandTitleTextWithVerifiedIcon(
+                    title: "Nike",
+                    brandTextSizes: TextSizes.large,
+                  ),
 
-                // brand description or other info
-                Text(
-                  '256 Products',
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.labelMedium,
-                ),
-              ],
+                  // brand description or other info
+                  Text(
+                    '256 Products',
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelMedium,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
