@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
+import 'package:mobile_app/common/widgets/app_bar/tab_bar.dart';
+import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:mobile_app/common/widgets/layouts/grid_layout.dart';
 import 'package:mobile_app/common/widgets/products/cart/cart_icon.dart';
 import 'package:mobile_app/common/widgets/search_bar_container/search_bar_container.dart';
 import 'package:mobile_app/common/widgets/texts/section_heading.dart';
 import 'package:mobile_app/features/shop/screens/store/widgets/brand_card_widget.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
+import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 
@@ -24,7 +27,10 @@ class EStoreScreen extends StatelessWidget {
         /// 1. Search and Feature Brands window
         /// 2.  Categories and products.
         appBar: EAppBar(
-          title: Text('Store', style: Theme.of(context).textTheme.headlineMedium),
+          title: Text(
+            'Store',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
           actions: [
             /// Cart icon button
             ECartCounterIcon(onPressed: () {}),
@@ -69,6 +75,8 @@ class EStoreScreen extends StatelessWidget {
                         onPressed: () {},
                       ),
 
+                      SizedBox(height: ESizes.spaceBtwSections / 2),
+
                       // Custom Brand
                       EGridLayout(
                         itemCount: 4,
@@ -81,12 +89,9 @@ class EStoreScreen extends StatelessWidget {
                   ),
                 ),
 
-                bottom: TabBar(
-                  isScrollable: true,
-                  indicatorColor: EColors.primary,
-                  unselectedLabelColor: EColors.darkerGrey,
-                  labelColor: dark? EColors.white: EColors.black,
-                  tabs: const [
+                // Need to create a preferred widget so that UI wont hinder when collasped.
+                bottom: const ETabBar(
+                  tabs: [
                     Tab(child: Text("Sports")),
                     Tab(child: Text("Electronics")),
                     Tab(child: Text("Cloths")),
@@ -98,8 +103,107 @@ class EStoreScreen extends StatelessWidget {
               ),
             ];
           },
-          body: Container(),
+
+          // Body Contains the tab bar view for each tab
+          body: TabBarView(
+            children: [
+              Padding(
+                padding: EdgeInsetsGeometry.all(ESizes.defaultSpace),
+                child: Column(
+                  children: [
+                    /// Contains Top k brands and their Products(mixed)
+
+                    /// Brands
+                    EBrandShowcaseWidget(dark: dark),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
+      ),
+    );
+  }
+}
+
+class EBrandShowcaseWidget extends StatelessWidget {
+  const EBrandShowcaseWidget({
+    super.key,
+    required this.dark,
+  });
+
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context) {
+    return ERoundedContainer(
+      showBorder: true,
+      borderColor: EColors.darkerGrey,
+      backGroundColor: EColors.transparent,
+      padding: EdgeInsetsGeometry.all(ESizes.md),
+      margin: EdgeInsetsGeometry.only(
+        bottom: ESizes.spaceBtwItems,
+      ),
+      child: Column(
+        children: [
+          /// Brand with Products Count
+          EBrandCardWidget(dark: dark),
+    
+          /// Brand Top 3 Products
+          Row(
+            children: [
+              // Top 3 product images
+              Expanded(
+                child: ERoundedContainer(
+                  height: 100,
+                  backGroundColor: dark
+                      ? EColors.darkerGrey
+                      : EColors.light,
+                  margin: const EdgeInsetsGeometry.only(
+                    right: ESizes.sm,
+                  ),
+                  padding: EdgeInsetsGeometry.all(ESizes.md),
+                  child: Image(
+                    image: AssetImage(EImages.productImage2),
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: ERoundedContainer(
+                  height: 100,
+                  backGroundColor: dark
+                      ? EColors.darkerGrey
+                      : EColors.light,
+                  margin: const EdgeInsetsGeometry.only(
+                    right: ESizes.sm,
+                  ),
+                  padding: EdgeInsetsGeometry.all(ESizes.md),
+                  child: Image(
+                    image: AssetImage(EImages.productImage2),
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: ERoundedContainer(
+                  height: 100,
+                  backGroundColor: dark
+                      ? EColors.darkerGrey
+                      : EColors.light,
+                  margin: const EdgeInsetsGeometry.only(
+                    right: ESizes.sm,
+                  ),
+                  padding: EdgeInsetsGeometry.all(ESizes.md),
+                  child: Image(
+                    image: AssetImage(EImages.productImage2),
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
