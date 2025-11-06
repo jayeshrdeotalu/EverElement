@@ -82,7 +82,7 @@ class EStoreScreen extends StatelessWidget {
                         itemCount: 4,
                         mainAxisExtent: 80,
                         itemBuilder: (_, index) {
-                          return EBrandCardWidget(dark: dark);
+                          return EBrandCardWidget();
                         },
                       ),
                     ],
@@ -147,7 +147,7 @@ class EBrandShowcaseWidget extends StatelessWidget {
       child: Column(
         children: [
           /// Brand with Products Count
-          EBrandCardWidget(dark: dark),
+          EBrandCardWidget(showBorder: false,),
     
           /// Brand Top 3 Products
           Row(
