@@ -114,7 +114,13 @@ class EStoreScreen extends StatelessWidget {
                     /// Contains Top k brands and their Products(mixed)
 
                     /// Brands
-                    EBrandShowcaseWidget(dark: dark),
+                    EBrandShowcaseWidget(
+                      images: [
+                        EImages.productImage1,
+                        EImages.productImage2,
+                        EImages.productImage3,
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -127,12 +133,9 @@ class EStoreScreen extends StatelessWidget {
 }
 
 class EBrandShowcaseWidget extends StatelessWidget {
-  const EBrandShowcaseWidget({
-    super.key,
-    required this.dark,
-  });
+  const EBrandShowcaseWidget({super.key, required this.images});
 
-  final bool dark;
+  final List<String> images;
 
   @override
   Widget build(BuildContext context) {
@@ -141,69 +144,41 @@ class EBrandShowcaseWidget extends StatelessWidget {
       borderColor: EColors.darkerGrey,
       backGroundColor: EColors.transparent,
       padding: EdgeInsetsGeometry.all(ESizes.md),
-      margin: EdgeInsetsGeometry.only(
-        bottom: ESizes.spaceBtwItems,
-      ),
+      margin: EdgeInsetsGeometry.only(bottom: ESizes.spaceBtwItems),
       child: Column(
         children: [
           /// Brand with Products Count
-          EBrandCardWidget(showBorder: false,),
-    
+          EBrandCardWidget(showBorder: false),
+
           /// Brand Top 3 Products
           Row(
-            children: [
-              // Top 3 product images
-              Expanded(
-                child: ERoundedContainer(
-                  height: 100,
-                  backGroundColor: dark
-                      ? EColors.darkerGrey
-                      : EColors.light,
-                  margin: const EdgeInsetsGeometry.only(
-                    right: ESizes.sm,
-                  ),
-                  padding: EdgeInsetsGeometry.all(ESizes.md),
-                  child: Image(
-                    image: AssetImage(EImages.productImage2),
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-              Expanded(
-                child: ERoundedContainer(
-                  height: 100,
-                  backGroundColor: dark
-                      ? EColors.darkerGrey
-                      : EColors.light,
-                  margin: const EdgeInsetsGeometry.only(
-                    right: ESizes.sm,
-                  ),
-                  padding: EdgeInsetsGeometry.all(ESizes.md),
-                  child: Image(
-                    image: AssetImage(EImages.productImage2),
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-              Expanded(
-                child: ERoundedContainer(
-                  height: 100,
-                  backGroundColor: dark
-                      ? EColors.darkerGrey
-                      : EColors.light,
-                  margin: const EdgeInsetsGeometry.only(
-                    right: ESizes.sm,
-                  ),
-                  padding: EdgeInsetsGeometry.all(ESizes.md),
-                  child: Image(
-                    image: AssetImage(EImages.productImage2),
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-            ],
+            // Top 3 product Images
+            children: images
+                .map((image) => BrandTopProductImagesWidget(brandImage: image))
+                .toList(),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class BrandTopProductImagesWidget extends StatelessWidget {
+  const BrandTopProductImagesWidget({super.key, required this.brandImage});
+
+  final String brandImage;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool dark = EHelperFunctions.isDarkMode(context);
+
+    return Expanded(
+      child: ERoundedContainer(
+        height: 100,
+        backGroundColor: dark ? EColors.darkerGrey : EColors.light,
+        margin: const EdgeInsetsGeometry.only(right: ESizes.sm),
+        padding: EdgeInsetsGeometry.all(ESizes.md),
+        child: Image(image: AssetImage(brandImage), fit: BoxFit.contain),
       ),
     );
   }
