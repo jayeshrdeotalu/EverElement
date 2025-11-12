@@ -107,22 +107,47 @@ class EStoreScreen extends StatelessWidget {
           // Body Contains the tab bar view for each tab
           body: TabBarView(
             children: [
-              Padding(
-                padding: EdgeInsetsGeometry.all(ESizes.defaultSpace),
-                child: Column(
-                  children: [
-                    /// Contains Top k brands and their Products(mixed)
-
-                    /// Brands
-                    EBrandShowcaseWidget(
-                      images: [
-                        EImages.productImage1,
-                        EImages.productImage2,
-                        EImages.productImage3,
-                      ],
-                    ),
-                  ],
-                ),
+              EBrandShowcaseWidget(
+                images: [
+                  EImages.productImage1,
+                  EImages.productImage2,
+                  EImages.productImage3,
+                ],
+              ),
+              EBrandShowcaseWidget(
+                images: [
+                  EImages.productImage3,
+                  EImages.productImage4,
+                  EImages.productImage1,
+                ],
+              ),
+              EBrandShowcaseWidget(
+                images: [
+                  EImages.productImage4,
+                  EImages.productImage4,
+                  EImages.productImage5,
+                ],
+              ),
+              EBrandShowcaseWidget(
+                images: [
+                  EImages.productImage2,
+                  EImages.productImage3,
+                  EImages.productImage1,
+                ],
+              ),
+              EBrandShowcaseWidget(
+                images: [
+                  EImages.productImage5,
+                  EImages.productImage5,
+                  EImages.productImage5,
+                ],
+              ),
+              EBrandShowcaseWidget(
+                images: [
+                  EImages.productImage5,
+                  EImages.productImage4,
+                  EImages.productImage3,
+                ],
               ),
             ],
           ),
