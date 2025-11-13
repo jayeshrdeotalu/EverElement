@@ -23,6 +23,9 @@ class EBrandShowcaseWidget extends StatelessWidget {
           /// Brand with Products Count
           EBrandCardWidget(showBorder: false),
 
+          // Space btw items
+          SizedBox(height: ESizes.spaceBtwItems,),
+
           /// Brand Top 3 Products
           Row(
             // Top 3 product Images

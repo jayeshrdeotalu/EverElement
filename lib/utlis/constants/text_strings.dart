@@ -65,7 +65,7 @@ class ETexts{
   static const String wishlist = "Wishlist";
   static const String profile = "Profile";
 
-  // static const String onBoardingSubTitle2 = "";
+  static const String categoryTabTopProductTitle = "You might like";
   // static const String onBoardingSubTitle2 = "";
   // static const String onBoardingSubTitle2 = "";
   // static const String onBoardingSubTitle2 = "";
