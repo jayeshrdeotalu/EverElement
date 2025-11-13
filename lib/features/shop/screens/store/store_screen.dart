@@ -6,7 +6,7 @@ import 'package:mobile_app/common/widgets/products/cart/cart_icon.dart';
 import 'package:mobile_app/common/widgets/search_bar_container/search_bar_container.dart';
 import 'package:mobile_app/common/widgets/texts/section_heading.dart';
 import 'package:mobile_app/features/shop/screens/store/widgets/brand_card_widget.dart';
-import 'package:mobile_app/features/shop/screens/store/widgets/brand_showcase_widget.dart';
+import 'package:mobile_app/features/shop/screens/store/widgets/category_tab_widget.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
@@ -107,48 +107,36 @@ class EStoreScreen extends StatelessWidget {
           // Body Contains the tab bar view for each tab
           body: TabBarView(
             children: [
-              EBrandShowcaseWidget(
-                images: [
-                  EImages.productImage1,
-                  EImages.productImage2,
-                  EImages.productImage3,
-                ],
-              ),
-              EBrandShowcaseWidget(
-                images: [
-                  EImages.productImage3,
-                  EImages.productImage4,
-                  EImages.productImage1,
-                ],
-              ),
-              EBrandShowcaseWidget(
-                images: [
-                  EImages.productImage4,
-                  EImages.productImage4,
-                  EImages.productImage5,
-                ],
-              ),
-              EBrandShowcaseWidget(
-                images: [
-                  EImages.productImage2,
-                  EImages.productImage3,
-                  EImages.productImage1,
-                ],
-              ),
-              EBrandShowcaseWidget(
-                images: [
-                  EImages.productImage5,
-                  EImages.productImage5,
-                  EImages.productImage5,
-                ],
-              ),
-              EBrandShowcaseWidget(
-                images: [
-                  EImages.productImage5,
-                  EImages.productImage4,
-                  EImages.productImage3,
-                ],
-              ),
+              ECategoryTabWidget(images: [
+                EImages.productImage1,
+                EImages.productImage2,
+                EImages.productImage3,
+              ]),
+              ECategoryTabWidget(images: [
+                EImages.productImage2,
+                EImages.productImage3,
+                EImages.productImage4,
+              ]),
+              ECategoryTabWidget(images: [
+                EImages.productImage4,
+                EImages.productImage4,
+                EImages.productImage4,
+              ]),
+              ECategoryTabWidget(images: [
+                EImages.productImage5,
+                EImages.productImage4,
+                EImages.productImage3,
+              ]),
+              ECategoryTabWidget(images: [
+                EImages.productImage2,
+                EImages.productImage5,
+                EImages.productImage3,
+              ]),
+              ECategoryTabWidget(images: [
+                EImages.productImage5,
+                EImages.productImage5,
+                EImages.productImage5,
+              ]),
             ],
           ),
         ),
