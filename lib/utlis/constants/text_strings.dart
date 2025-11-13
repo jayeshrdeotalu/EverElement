@@ -64,8 +64,10 @@ class ETexts{
   static const String store = "Store";
   static const String wishlist = "Wishlist";
   static const String profile = "Profile";
+  static const String account = "Account";
 
   static const String categoryTabTopProductTitle = "You might like";
+  // static const String categoryTabTopProductTitle = "You might like";
   // static const String onBoardingSubTitle2 = "";
   // static const String onBoardingSubTitle2 = "";
   // static const String onBoardingSubTitle2 = "";
