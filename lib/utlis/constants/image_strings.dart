@@ -48,4 +48,8 @@ class EImages{
 
   /// -------- Brands Icons -----------
   static const String clothIcon = "assets/icons/brands/cloth_icon.png";
+
+
+  /// -------- User Profile Images
+  static const String user = "assets/images/user/user.png";
 }
