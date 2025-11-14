@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
-import 'package:mobile_app/common/widgets/images/circular_image.dart';
 import 'package:mobile_app/common/widgets/main_screen/primary_header_container.dart';
+import 'package:mobile_app/features/personalization/screens/settings/widgets/user_profile_tile.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
-
-import '../../../../utlis/constants/image_strings.dart';
 
 class ESettingScreen extends StatelessWidget {
   const ESettingScreen({super.key});
@@ -47,32 +44,6 @@ class ESettingScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class EUserProfileTile extends StatelessWidget {
-  const EUserProfileTile({
-    super.key, required this.title, required this.subtitle,
-  });
-
-  final String title, subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: const ECircularImage(
-        imageUrl: EImages.user,
-        width: 50,
-        height: 50,
-        padding: EdgeInsetsGeometry.all(0),
-      ),
-      // Name
-      title: Text(title, style: Theme.of(context).textTheme.headlineSmall!.apply(color: EColors.white),),
-      // Discription / email / phone number
-      subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodyMedium!.apply(color: EColors.white),),
-      //
-      trailing: IconButton(onPressed: (){}, icon: const Icon(Iconsax.edit), color: EColors.white,),
     );
   }
 }
