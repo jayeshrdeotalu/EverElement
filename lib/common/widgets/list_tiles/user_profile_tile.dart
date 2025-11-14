@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../../common/widgets/images/circular_image.dart';
-import '../../../../../utlis/constants/colors.dart';
-import '../../../../../utlis/constants/image_strings.dart';
+import '../images/circular_image.dart';
+import '../../../utlis/constants/colors.dart';
+import '../../../utlis/constants/image_strings.dart';
 
 class EUserProfileTile extends StatelessWidget {
   const EUserProfileTile({
