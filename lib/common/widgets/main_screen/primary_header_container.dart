@@ -17,16 +17,14 @@ class EPrimaryHeaderContainer extends StatelessWidget {
       widgetToClip: Container(
         color: EColors.primary,
         padding: const EdgeInsets.all(0),
-        child: SizedBox(
-          height: ESizes.primaryHeaderContainerHeight,
-          child: Stack(
-            children: [
-              // Circular container first
-              Positioned(top: -150, right: -250, child: ECircularContainer(backgroundColor: EColors.textWhite.withValues(alpha: 0.1),)),
-              Positioned(top: 100, right: -300, child: ECircularContainer(backgroundColor: EColors.textWhite.withValues(alpha: 0.1),)),
-              child,
-            ],
-          ),
+        // Removed default fixed height from here
+        child: Stack(
+          children: [
+            // Circular container first
+            Positioned(top: -150, right: -250, child: ECircularContainer(backgroundColor: EColors.textWhite.withValues(alpha: 0.1),)),
+            Positioned(top: 100, right: -300, child: ECircularContainer(backgroundColor: EColors.textWhite.withValues(alpha: 0.1),)),
+            child,
+          ],
         ),
       ),
     );

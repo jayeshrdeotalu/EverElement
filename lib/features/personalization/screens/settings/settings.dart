@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
 import 'package:mobile_app/common/widgets/main_screen/primary_header_container.dart';
+import 'package:mobile_app/common/widgets/texts/section_heading.dart';
 import 'package:mobile_app/features/personalization/screens/settings/widgets/user_profile_tile.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
+import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
 
 class ESettingScreen extends StatelessWidget {
@@ -36,11 +38,26 @@ class ESettingScreen extends StatelessWidget {
                     title: "Jayesh Deotalu",
                     subtitle: "Jayeshrdeotalu@gmail.com",
                   ),
+
+                  // Space between section
+                  SizedBox(height: ESizes.spaceBtwSections,)
                 ],
               ),
             ),
 
             /// Body
+            // Add padding for the body
+            Padding(padding: EdgeInsetsGeometry.all(ESizes.defaultSpace,),
+            child: Column(
+              children: [
+                // Section Heading
+                ESectionHeading(heading: "Account Settings",
+                showActionButton: false,),
+
+                // Space btw section
+              ],
+            ),)
+
           ],
         ),
       ),
