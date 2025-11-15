@@ -8,6 +8,8 @@ import 'package:mobile_app/common/widgets/list_tiles/user_profile_tile.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
+import 'package:get/get.dart';
+import '../profile/profile_screen.dart';
 
 class ESettingScreen extends StatelessWidget {
   const ESettingScreen({super.key});
@@ -39,6 +41,7 @@ class ESettingScreen extends StatelessWidget {
                   EUserProfileTile(
                     title: "Jayesh Deotalu",
                     subtitle: "Jayeshrdeotalu@gmail.com",
+                    onPressed: () => Get.to(() => const EProfileScreen()),
                   ),
 
                   // Space between section

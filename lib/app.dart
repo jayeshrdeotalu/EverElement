@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/features/authentication/screens/login/login.dart';
+import 'package:mobile_app/features/personalization/screens/profile/profile_screen.dart';
 import 'package:mobile_app/features/shop/screens/home/home_screen.dart';
 import 'package:mobile_app/features/shop/screens/store/store_screen.dart';
 import 'package:mobile_app/features/shop/screens/wishlist/wishlist_screen.dart';
@@ -21,7 +22,8 @@ class App extends StatelessWidget {
 
       // home: const OnBoardingScreen(),
       // home: const EHomeScreen(),
-      home: const ELoginScreen(),
+      // home: const ELoginScreen(),
+      home: const EProfileScreen(),
 
     );
   }

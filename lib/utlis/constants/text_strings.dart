@@ -67,6 +67,8 @@ class ETexts{
   static const String account = "Account";
 
   static const String categoryTabTopProductTitle = "You might like";
+  static const String changeYourProfilePicture = "Change Profile Picture";
+
   // static const String categoryTabTopProductTitle = "You might like";
   // static const String onBoardingSubTitle2 = "";
   // static const String onBoardingSubTitle2 = "";

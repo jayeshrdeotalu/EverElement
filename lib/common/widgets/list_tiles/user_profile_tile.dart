@@ -6,10 +6,11 @@ import '../../../utlis/constants/image_strings.dart';
 
 class EUserProfileTile extends StatelessWidget {
   const EUserProfileTile({
-    super.key, required this.title, required this.subtitle,
+    super.key, required this.title, required this.subtitle, this.onPressed,
   });
 
   final String title, subtitle;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +26,7 @@ class EUserProfileTile extends StatelessWidget {
       // Description / email / phone number
       subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodyMedium!.apply(color: EColors.white),),
       //
-      trailing: IconButton(onPressed: (){}, icon: const Icon(Iconsax.edit), color: EColors.white,),
+      trailing: IconButton(onPressed: onPressed, icon: const Icon(Iconsax.edit), color: EColors.white,),
     );
   }
 }
