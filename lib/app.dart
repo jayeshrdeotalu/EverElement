@@ -25,6 +25,7 @@ class App extends StatelessWidget {
       // home: const ELoginScreen(),
       home: const EProfileScreen(),
 
+
     );
   }
 }
