@@ -3,7 +3,8 @@ import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
 import 'package:mobile_app/common/widgets/images/circular_image.dart';
 import 'package:mobile_app/common/widgets/texts/section_heading.dart';
-import 'package:mobile_app/features/personalization/screens/profile/widgets/profile_menu_info.dart';
+import 'package:mobile_app/features/personalization/screens/profile/widgets/profile_menu_info_tile.dart';
+import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
@@ -62,7 +63,54 @@ class EProfileScreen extends StatelessWidget {
               // Space btw items
               SizedBox(height: ESizes.spaceBtwItems),
 
-              EProfileMenuInfo(title: "Name", value: "Jayesh Deotalu"),
+              EProfileMenuInfoTile(title: "Name", value: "Jayesh Deotalu"),
+              EProfileMenuInfoTile(title: "Username", value: "jayeshrdeotalu"),
+              EProfileMenuInfoTile(title: "Github", value: "jayeshrdeotalu"),
+
+              // Divider
+              SizedBox(height: ESizes.spaceBtwItems),
+              Divider(),
+              SizedBox(height: ESizes.spaceBtwItems),
+
+              // Section heading and other tiles
+              ESectionHeading(
+                heading: "Personal Information",
+                showActionButton: false,
+              ),
+
+              EProfileMenuInfoTile(
+                title: "User ID",
+                value: "46575",
+                icon: Iconsax.copy,
+              ),
+              EProfileMenuInfoTile(
+                title: "E-mail",
+                value: "jayeshrdeotalu@gmail.com",
+              ),
+              EProfileMenuInfoTile(
+                title: "Phone Number",
+                value: "1648465145678",
+              ),
+              EProfileMenuInfoTile(title: "Gender", value: "Male"),
+              EProfileMenuInfoTile(title: "Date of Birth", value: "30 Sep"),
+
+              // Space btw items
+              SizedBox(height: ESizes.spaceBtwItems),
+
+              // Deactivate Account Button
+              SizedBox(
+                width: double.infinity,
+                child: TextButton(
+                  onPressed: () {},
+                  style: TextButton.styleFrom(
+                    backgroundColor: EColors.lightGrey,
+                  ),
+                  child: Text(
+                    "Deactivate Account",
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
+              ),
             ],
           ),
         ),

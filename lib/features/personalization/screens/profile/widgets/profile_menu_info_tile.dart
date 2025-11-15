@@ -3,8 +3,8 @@ import 'package:iconsax/iconsax.dart';
 
 import '../../../../../utlis/constants/sizes.dart';
 
-class EProfileMenuInfo extends StatelessWidget {
-  const EProfileMenuInfo({
+class EProfileMenuInfoTile extends StatelessWidget {
+  const EProfileMenuInfoTile({
     super.key,
     required this.title,
     required this.value,
