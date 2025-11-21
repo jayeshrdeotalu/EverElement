@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
+import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/curved_edges_widgets.dart';
+import 'package:mobile_app/common/widgets/icons/circular_icons.dart';
 import 'package:mobile_app/common/widgets/images/rounded_rect_image.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
@@ -76,6 +79,18 @@ class EProductDetails extends StatelessWidget {
                           ),
                         ),
                       ),
+                    ),
+
+                    /// App Bar
+                    EAppBar(
+                      showBackArrow: true,
+                      actions: [
+                        // Wishlist Widget
+                        ECircularIcon(
+                          icon: Iconsax.heart5,
+                          iconColor: Colors.red,
+                        ),
+                      ],
                     ),
                   ],
                 ),

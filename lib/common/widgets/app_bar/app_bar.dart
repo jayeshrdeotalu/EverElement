@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/device/device_utility.dart';
 import 'package:get/get.dart';
+import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 
 import '../../../utlis/constants/sizes.dart';
 
@@ -23,6 +25,9 @@ class EAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final bool dark = EHelperFunctions.isDarkMode(context);
+
     return Padding(
       padding: EdgeInsetsGeometry.symmetric(horizontal: ESizes.defaultSpace),
       child: AppBar(
@@ -33,7 +38,7 @@ class EAppBar extends StatelessWidget implements PreferredSizeWidget {
         leading: showBackArrow
             ? IconButton(
                 onPressed: () => Get.back(),
-                icon: const Icon(Iconsax.arrow_left),
+                icon: Icon(Iconsax.arrow_left, color: dark ? Colors.white: EColors.dark,),
               )
             : leadingIcon != null
             ? IconButton(
