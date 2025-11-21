@@ -43,6 +43,9 @@ class EHomeScreen extends StatelessWidget {
 
                   /// Categories (horizontal list view)
                   const EHomeCategories(),
+
+                  // Space between sections
+                  const SizedBox(height: ESizes.spaceBtwSections),
                 ],
               ),
             ),

@@ -6,11 +6,12 @@ import 'package:mobile_app/common/widgets/images/rounded_rect_image.dart';
 import 'package:mobile_app/common/widgets/icons/circular_icons.dart';
 import 'package:mobile_app/common/widgets/texts/product_price.dart';
 import 'package:mobile_app/common/widgets/texts/product_title.dart';
+import 'package:mobile_app/features/shop/screens/products_details/products_details.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
-
+import 'package:get/get.dart';
 import '../../texts/brand_title_text_with_verified_icon.dart';
 
 class EProductCardVertical extends StatelessWidget {
@@ -21,6 +22,7 @@ class EProductCardVertical extends StatelessWidget {
     final dark = EHelperFunctions.isDarkMode(context);
 
     return InkWell(
+      onTap: () => Get.to(() => EProductDetails()),
       child: Container(
         // It is mainly divided into two parts
         // 1. Product Image with price discount tag and wishlist icon
