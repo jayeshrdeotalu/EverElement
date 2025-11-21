@@ -22,8 +22,8 @@ class App extends StatelessWidget {
 
       // home: const OnBoardingScreen(),
       // home: const EHomeScreen(),
-      // home: const ELoginScreen(),
-      home: const EProfileScreen(),
+      home: const ELoginScreen(),
+      // home: const EProfileScreen(),
 
 
     );

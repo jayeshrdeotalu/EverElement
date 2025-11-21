@@ -139,7 +139,7 @@ class ESettingScreen extends StatelessWidget {
                   /// Logout Button
                   SizedBox(
                     width: double.infinity,
-                    child: OutlinedButton(onPressed: (){}, child: const Text("Logout")),
+                    child: OutlinedButton(onPressed: (){}, child: const Text(ETexts.logout)),
                   ),
 
                   // Space to make bottom wider
