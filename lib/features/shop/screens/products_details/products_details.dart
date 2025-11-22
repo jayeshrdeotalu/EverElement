@@ -5,6 +5,7 @@ import 'package:mobile_app/common/widgets/custom_shapes/containers/curved_edges_
 import 'package:mobile_app/common/widgets/icons/circular_icons.dart';
 import 'package:mobile_app/common/widgets/images/rounded_rect_image.dart';
 import 'package:mobile_app/features/shop/screens/products_details/widgets/product_image_slider.dart';
+import 'package:mobile_app/features/shop/screens/products_details/widgets/ratings_and_share_button_widget.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
@@ -38,32 +39,7 @@ class EProductDetails extends StatelessWidget {
               child: Column(
                 children: [
                   /// Rating and share button
-                  Row(
-                    children: [
-                      // Rating Icon
-                      const Icon(Iconsax.star5, color: EColors.amber, size: 24),
-
-                      // Space btw
-                      SizedBox(width: ESizes.spaceBtwItems / 2),
-
-                      // This will contain : Ratings and number of reviews
-                      Row(
-                        children: [
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: "5.0 ",
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-                                TextSpan(text: '(189)'),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                  ERatingAndShareWidget(ratings: "5.0", numberOfReviews: "189",),
 
                   /// Price, Title, Stock and Brand
                   /// Attributes
