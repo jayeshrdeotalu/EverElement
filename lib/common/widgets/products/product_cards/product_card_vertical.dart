@@ -4,6 +4,7 @@ import 'package:mobile_app/common/styles/shadows.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:mobile_app/common/widgets/images/rounded_rect_image.dart';
 import 'package:mobile_app/common/widgets/icons/circular_icons.dart';
+import 'package:mobile_app/common/widgets/products/product_cards/sale_tag_widget.dart';
 import 'package:mobile_app/common/widgets/texts/product_price.dart';
 import 'package:mobile_app/common/widgets/texts/product_title.dart';
 import 'package:mobile_app/features/shop/screens/products_details/products_details.dart';
@@ -60,20 +61,7 @@ class EProductCardVertical extends StatelessWidget {
                   // Sale Tag/ discount tag
                   Positioned(
                     top: 12,
-                    child: ERoundedContainer(
-                      backGroundColor: EColors.secondary.withValues(alpha: 0.8),
-                      radius: ESizes.sm,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: ESizes.sm,
-                        vertical: ESizes.xs,
-                      ),
-                      child: Text(
-                        '25',
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge!.apply(color: EColors.black),
-                      ),
-                    ),
+                    child: ESaleTagWidget(discountText: '25',),
                   ),
 
                   Positioned(
