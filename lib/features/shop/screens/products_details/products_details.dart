@@ -29,7 +29,50 @@ class EProductDetails extends StatelessWidget {
             EProductImageSlider(),
 
             /// Product Details
+            Padding(
+              padding: EdgeInsets.only(
+                right: ESizes.defaultSpace,
+                bottom: ESizes.defaultSpace,
+                left: ESizes.defaultSpace,
+              ),
+              child: Column(
+                children: [
+                  /// Rating and share button
+                  Row(
+                    children: [
+                      // Rating Icon
+                      const Icon(Iconsax.star5, color: EColors.amber, size: 24),
 
+                      // Space btw
+                      SizedBox(width: ESizes.spaceBtwItems / 2),
+
+                      // This will contain : Ratings and number of reviews
+                      Row(
+                        children: [
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: "5.0 ",
+                                  style: Theme.of(context).textTheme.bodyLarge,
+                                ),
+                                TextSpan(text: '(189)'),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+
+                  /// Price, Title, Stock and Brand
+                  /// Attributes
+                  /// Checkout Button
+                  /// Description
+                  /// Reviews
+                ],
+              ),
+            ),
           ],
         ),
       ),
