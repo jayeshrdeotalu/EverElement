@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/curved_edges_widgets.dart';
+import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_container.dart';
 import 'package:mobile_app/common/widgets/icons/circular_icons.dart';
 import 'package:mobile_app/common/widgets/images/circular_image.dart';
 import 'package:mobile_app/common/widgets/images/rounded_rect_image.dart';
@@ -9,6 +10,7 @@ import 'package:mobile_app/common/widgets/products/product_cards/sale_tag_widget
 import 'package:mobile_app/common/widgets/texts/brand_title_text_with_verified_icon.dart';
 import 'package:mobile_app/common/widgets/texts/product_price.dart';
 import 'package:mobile_app/common/widgets/texts/product_title.dart';
+import 'package:mobile_app/common/widgets/texts/section_heading.dart';
 import 'package:mobile_app/features/shop/screens/products_details/widgets/product_image_slider.dart';
 import 'package:mobile_app/features/shop/screens/products_details/widgets/product_metadata.dart';
 import 'package:mobile_app/features/shop/screens/products_details/widgets/ratings_and_share_button_widget.dart';
@@ -63,6 +65,65 @@ class EProductDetails extends StatelessWidget {
                   ),
 
                   /// Attributes
+                  Column(
+
+                    // The reason to add Rounded container (Variations) and attributes together is to make sure the
+                    // the variation changes with the corresponding attribute.
+                    children: [
+                      ERoundedContainer(
+                        backGroundColor: isDark ? EColors.darkerGrey : EColors.grey,
+                          padding: EdgeInsets.all(ESizes.md),
+                          child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                ESectionHeading(
+                                  heading: "Variation",
+                                  showActionButton: false,
+                                ),
+                                SizedBox(width: ESizes.spaceBtwItems),
+
+                                 Column(
+                                   crossAxisAlignment: CrossAxisAlignment.start,
+                                   children: [
+                                     Row(
+                                       children: [
+                                         // Price Text
+                                         EProductTitleText(title: "Price : "),
+                                         SizedBox(width: ESizes.spaceBtwItems / 1.5),
+
+                                         // Other price details
+                                         EProductPriceText(price: '125', lineThrough: true,),
+                                         SizedBox(width: ESizes.spaceBtwItems / 1.5),
+                                         EProductPriceText(price: '120')
+                                       ],
+                                     ),
+
+                                     Row(
+                                       children: [
+                                         EProductTitleText(title: "Stock : "),
+                                         SizedBox(width: ESizes.spaceBtwItems / 1.5),
+                                         Text(
+                                           "In Stock",
+                                           style: Theme.of(context).textTheme.titleMedium,
+                                         ),
+                                       ],
+                                     )
+                                   ],
+                                 )
+                              ],
+                            ),
+
+                            SizedBox(height: ESizes.spaceBtwItems),
+
+                            /// Variation Description
+                            EProductTitleText(title: 'This is the description of the text, it can go upto 4 lines of code.',maxLine: 4,)
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+
                   /// Checkout Button
                   /// Description
                   /// Reviews
