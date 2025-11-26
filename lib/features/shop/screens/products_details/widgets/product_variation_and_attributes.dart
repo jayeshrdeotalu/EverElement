@@ -119,7 +119,7 @@ class EProductVariationAndAttributes extends StatelessWidget {
                 ),
                 SizedBox(width: ESizes.md),
                 EChoiceChip(
-                  text: "Red",
+                  text: "orange",
                   selected: true,
                   onSelected: (value) {},
                 ),

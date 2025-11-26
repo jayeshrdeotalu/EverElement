@@ -28,6 +28,8 @@ class EHelperFunctions{
       return Colors.teal;
     } else if (value == 'Indigo') {
       return Colors.indigo;
+    } else if (value == 'orange') {
+      return Colors.orange;
     } else {
       return null;
     }

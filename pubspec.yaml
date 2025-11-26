@@ -38,6 +38,7 @@ dependencies:
   # Product Specific
   # For Box/Banner Slider
   carousel_slider: ^5.1.1
+  readmore: ^3.0.0
 
 
 #----------------------------------- ./ PACKAGES END ---------------------------#
