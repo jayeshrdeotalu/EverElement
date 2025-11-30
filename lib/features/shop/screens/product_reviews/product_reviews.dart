@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
 import 'package:mobile_app/features/shop/screens/product_reviews/widgets/overall_product_ratings.dart';
-import 'package:mobile_app/features/shop/screens/product_reviews/widgets/ratings_progress_indicator.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
+
+import '../../../../common/widgets/products/ratings/rating_bar_indicator.dart';
 
 
 class EProductReviews extends StatelessWidget {
@@ -29,7 +30,8 @@ class EProductReviews extends StatelessWidget {
               /// Overall Product Ratings
               EOverallProductRatings(),
 
-
+              /// Ratings
+              ERatingBarIndicator(rating: 4.3,),
             ],
           ),
         ),
@@ -37,5 +39,7 @@ class EProductReviews extends StatelessWidget {
     );
   }
 }
+
+
 
 
