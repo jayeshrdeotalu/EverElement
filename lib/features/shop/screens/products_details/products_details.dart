@@ -11,6 +11,7 @@ import 'package:mobile_app/common/widgets/texts/brand_title_text_with_verified_i
 import 'package:mobile_app/common/widgets/texts/product_price.dart';
 import 'package:mobile_app/common/widgets/texts/product_title.dart';
 import 'package:mobile_app/common/widgets/texts/section_heading.dart';
+import 'package:mobile_app/features/shop/screens/product_reviews/product_reviews.dart';
 import 'package:mobile_app/features/shop/screens/products_details/widgets/bottom_add_to_cart_widget.dart';
 import 'package:mobile_app/features/shop/screens/products_details/widgets/product_image_slider.dart';
 import 'package:mobile_app/features/shop/screens/products_details/widgets/product_metadata.dart';
@@ -22,6 +23,7 @@ import 'package:mobile_app/utlis/constants/image_strings.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 import 'package:readmore/readmore.dart';
+import 'package:get/get.dart';
 
 import '../../../../common/widgets/chips/choice_chips.dart';
 
@@ -34,7 +36,6 @@ class EProductDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = EHelperFunctions.isDarkMode(context);
 
     return Scaffold(
       bottomNavigationBar: EBottomAddToCartWidget(),
@@ -112,12 +113,15 @@ class EProductDetails extends StatelessWidget {
                   SizedBox(height: ESizes.spaceBtwItems,),
 
                    /// Reviews heading and Action Button
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      ESectionHeading(heading: 'Reviews(299)', showActionButton: false, onPressed: (){},),
-                      IconButton(onPressed: (){}, icon: Icon(Iconsax.arrow_right_3))
-                    ],
+                  InkWell(
+                    onTap: () => Get.to(() => EProductReviews()),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        ESectionHeading(heading: 'Reviews(299)', showActionButton: false, onPressed: (){},),
+                        IconButton(onPressed: () => Get.to(() => EProductReviews()), icon: Icon(Iconsax.arrow_right_3))
+                      ],
+                    ),
                   ),
           ],
         ),

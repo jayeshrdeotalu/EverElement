@@ -70,6 +70,10 @@ class ETexts{
   static const String categoryTabTopProductTitle = "You might like";
   static const String changeYourProfilePicture = "Change Profile Picture";
 
+  /// -- Product Reviews Texts --
+  static const String reviewsAndRatingsTitle = "Reviews & Ratings";
+  static const String reviewsAndRatingsSubTitle = "Ratings and reviews are verified amd are from people who use the same type of device that you use";
+
   // static const String categoryTabTopProductTitle = "You might like";
   // static const String onBoardingSubTitle2 = "";
   // static const String onBoardingSubTitle2 = "";
