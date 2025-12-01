@@ -5,6 +5,7 @@ import 'package:mobile_app/common/widgets/list_tiles/setting_menu_tile.dart';
 import 'package:mobile_app/common/widgets/main_screen/primary_header_container.dart';
 import 'package:mobile_app/common/widgets/texts/section_heading.dart';
 import 'package:mobile_app/common/widgets/list_tiles/user_profile_tile.dart';
+import 'package:mobile_app/features/personalization/screens/address/address.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
@@ -66,10 +67,11 @@ class ESettingScreen extends StatelessWidget {
                   const SizedBox(height: ESizes.spaceBtwItems),
 
                   //  Menu / Options of the settings
-                  const ESettingsMenuTile(
+                  ESettingsMenuTile(
                     icon: Iconsax.safe_home,
                     title: "My Addresses",
                     subtitle: "Set shopping delivery address",
+                    onTap: () => Get.to(() => const EUserAddressScreen()),
                   ),
                   const ESettingsMenuTile(
                     icon: Iconsax.shopping_cart,
