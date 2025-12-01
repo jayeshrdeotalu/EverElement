@@ -30,15 +30,16 @@ class EProductReviews extends StatelessWidget {
 
               /// Overall Product Ratings
               EOverallProductRatings(),
+              SizedBox(height: ESizes.spaceBtwItems,),
 
               /// Ratings
-              ERatingBarIndicator(rating: 4.3,),
+              ERatingBarIndicator(rating: 4.3, itemSize: 30,),
               /// Total Ratings Count
               Text('12, 456', style: Theme.of(context).textTheme.bodySmall,),
 
+              SizedBox(height: ESizes.spaceBtwSections,),
+
               EUserReviewCard(),
-
-
             ],
           ),
         ),
