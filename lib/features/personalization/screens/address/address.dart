@@ -3,7 +3,8 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/common/widgets/app_bar/app_bar.dart';
 import 'package:mobile_app/common/widgets/custom_shapes/containers/rounded_container.dart';
-import 'package:mobile_app/features/personalization/screens/address/add_nw_address.dart';
+import 'package:mobile_app/features/personalization/screens/address/add_new_address.dart';
+import 'package:mobile_app/features/personalization/screens/address/single_address_widget.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
@@ -32,7 +33,8 @@ class EUserAddressScreen extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.all(ESizes.defaultSpace),
           child: Column(children: [
-
+              ESingleAddressCard(selectedAddress: false),
+              ESingleAddressCard(selectedAddress: true),
           ]),
         ),
       ),
