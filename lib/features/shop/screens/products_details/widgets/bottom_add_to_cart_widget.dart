@@ -5,6 +5,8 @@ import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
 
+import '../../../../../common/widgets/products/cart/added_cart_product_quantity_changer_icon_set.dart';
+
 class EBottomAddToCartWidget extends StatelessWidget {
   const EBottomAddToCartWidget({super.key});
 
@@ -30,29 +32,7 @@ class EBottomAddToCartWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           /// Plus-Minus Button
-          Row(
-            children: [
-              ECircularIcon(
-                icon: Iconsax.minus,
-                backgroundColor: EColors.darkerGrey,
-                width: 40,
-                height: 40,
-                iconColor: EColors.white,
-              ),
-
-              const SizedBox(width: ESizes.spaceBtwItems),
-              Text('2', style: Theme.of(context).textTheme.titleSmall),
-              const SizedBox(width: ESizes.spaceBtwItems),
-
-              ECircularIcon(
-                icon: Iconsax.add,
-                backgroundColor: EColors.darkerGrey,
-                width: 40,
-                height: 40,
-                iconColor: EColors.white,
-              ),
-            ],
-          ),
+          EAddedProductQuantityChangerIconSet(),
 
           /// Add to Cart Button
           ElevatedButton(onPressed: () {},

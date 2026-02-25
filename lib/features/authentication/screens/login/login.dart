@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_app/common/styles/spacing_styles.dart';
 import 'package:mobile_app/features/authentication/screens/login/widgets/login_form.dart';
 import 'package:mobile_app/features/authentication/screens/login/widgets/login_header.dart';
+import 'package:mobile_app/features/shop/screens/products_details/widgets/bottom_add_to_cart_widget.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/constants/text_strings.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
@@ -30,7 +31,6 @@ class ELoginScreen extends StatelessWidget {
             children: [
               /// The logo and the header message will be in one column
               LoginHeader(dark: dark),
-
               /// The main body will cover the form.
               LoginForm(),
 

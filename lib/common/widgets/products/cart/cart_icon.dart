@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:mobile_app/features/shop/screens/cart/cart_screen.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
-
+import 'package:get/get.dart';
 import '../../../../utlis/constants/colors.dart';
 
 class ECartCounterIcon extends StatelessWidget {
@@ -25,7 +26,7 @@ class ECartCounterIcon extends StatelessWidget {
     return Stack(
       children: [
         IconButton(
-          onPressed: onPressed,
+          onPressed: () => Get.to(() => ECartScreen()),
           icon: Icon(Iconsax.shopping_bag),
           color: customStyle
               ? iconColor

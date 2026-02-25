@@ -21,8 +21,8 @@ class App extends StatelessWidget {
       darkTheme: EAppTheme.darkTheme, // Same as above for the dark theme.
 
       // home: const OnBoardingScreen(),
-      // home: const EHomeScreen(),
-      home: const ELoginScreen(),
+      home: const EHomeScreen(),
+      // home: const ELoginScreen(),
       // home: const EProfileScreen(),
 
 

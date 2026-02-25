@@ -3,7 +3,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:mobile_app/utlis/constants/colors.dart';
 import 'package:mobile_app/utlis/constants/sizes.dart';
 import 'package:mobile_app/utlis/helpers/helper_functions.dart';
-import '../../../../common/widgets/custom_shapes/containers/rounded_container.dart';
+import '../../../../../common/widgets/custom_shapes/containers/rounded_container.dart';
 
 class ESingleAddressCard extends StatelessWidget {
   const ESingleAddressCard({super.key, required this.selectedAddress});
