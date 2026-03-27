@@ -5,4 +5,6 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 import java.util.List;
 @Repository
-public interface OrderEntityRepository extends JpaRepository<OrderEntity, Long> {}
+public interface OrderEntityRepository extends JpaRepository<OrderEntity, Long> {
+    List<OrderEntity> findByUserId(Long userId);
+}

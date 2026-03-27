@@ -1,51 +1,63 @@
 package com.smartshopping.controller;
 
 import com.smartshopping.model.User;
-import com.smartshopping.repository.UserRepository;
-import com.smartshopping.security.JwtUtil;
+import com.smartshopping.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
     @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-
-    @Autowired
-    private JwtUtil jwtUtil;
+    private AuthService authService;
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
-        if (userRepository.findByEmail(user.getEmail()).isPresent()) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Email already exists"));
+        try {
+            return ResponseEntity.ok(authService.register(user));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
         }
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.setRole("USER");
-        userRepository.save(user);
-        return ResponseEntity.ok(Map.of("message", "User registered successfully"));
     }
 
+    public record LoginRequest(String email, String password, boolean rememberMe) {}
+
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody User loginRequest) {
-        Optional<User> userOpt = userRepository.findByEmail(loginRequest.getEmail());
-        if (userOpt.isPresent() && passwordEncoder.matches(loginRequest.getPassword(), userOpt.get().getPassword())) {
-            String token = jwtUtil.generateToken(loginRequest.getEmail());
-            Map<String, Object> response = new HashMap<>();
-            response.put("token", token);
-            response.put("user", userOpt.get());
-            return ResponseEntity.ok(response);
+    public ResponseEntity<?> login(@RequestBody LoginRequest login) {
+        try {
+            User userReq = new User();
+            userReq.setEmail(login.email());
+            userReq.setPassword(login.password());
+            return ResponseEntity.ok(authService.login(userReq, login.rememberMe()));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(401).body(Map.of("message", e.getMessage()));
         }
-        return ResponseEntity.status(401).body(Map.of("message", "Invalid credentials"));
+    }
+
+    public record ForgotPasswordRequest(String email) {}
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
+        try {
+            return ResponseEntity.ok(authService.forgotPassword(request.email()));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
+        }
+    }
+
+    public record SocialAuthRequest(String email, String name, String token) {}
+
+    @PostMapping("/google")
+    public ResponseEntity<?> googleLogin(@RequestBody SocialAuthRequest request) {
+        return ResponseEntity.ok(authService.socialLogin(request.email(), request.name(), "GOOGLE"));
+    }
+
+    @PostMapping("/facebook")
+    public ResponseEntity<?> facebookLogin(@RequestBody SocialAuthRequest request) {
+        return ResponseEntity.ok(authService.socialLogin(request.email(), request.name(), "FACEBOOK"));
     }
 }
